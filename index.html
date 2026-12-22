@@ -1,0 +1,4760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EA">
+<title>小星星激励记录 · 把努力变成星星</title>
+<style>
+  :root {
+    --ink: #493c42;
+    --ink-soft: #66575e;
+    --muted: #8c7b80;
+    --faint: #b6a7a7;
+    --cream: #fff9ee;
+    --paper: #fffdf8;
+    --line: #f0e4d2;
+    --gold: #f6bd3c;
+    --gold-deep: #d98f16;
+    --gold-pale: #fff1bd;
+    --cool: #84a2b6;
+    --cool-deep: #5d7f95;
+    --coral: #ee8c78;
+    --mint: #71c9a0;
+    --lavender: #b9a8e8;
+    --danger: #c85b54;
+    --shadow-soft: 0 20px 55px rgba(152, 113, 66, 0.11), 0 3px 10px rgba(152, 113, 66, 0.04);
+    --shadow-card: 0 8px 22px rgba(152, 113, 66, 0.06);
+    --font: "Nunito", "Varela Round", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font);
+    background:
+      radial-gradient(circle at 10% 6%, rgba(255, 221, 132, 0.52), transparent 26rem),
+      radial-gradient(circle at 91% 12%, rgba(201, 188, 244, 0.43), transparent 29rem),
+      radial-gradient(circle at 55% 105%, rgba(184, 237, 214, 0.46), transparent 35rem),
+      #fff9ee;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  label:focus-visible {
+    outline: 3px solid rgba(92, 134, 160, 0.5);
+    outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .background-decor {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .cloud {
+    position: absolute;
+    width: 190px;
+    height: 54px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    filter: blur(1px);
+    opacity: 0.72;
+  }
+
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+  }
+
+  .cloud::before {
+    width: 84px;
+    height: 84px;
+    left: 25px;
+    bottom: 10px;
+  }
+
+  .cloud::after {
+    width: 104px;
+    height: 104px;
+    right: 25px;
+    bottom: 3px;
+  }
+
+  .cloud-a {
+    top: 132px;
+    left: -54px;
+    transform: scale(0.88);
+  }
+
+  .cloud-b {
+    top: 430px;
+    right: -76px;
+    transform: scale(1.22);
+    opacity: 0.4;
+  }
+
+  .cloud-c {
+    bottom: 80px;
+    left: 7%;
+    transform: scale(0.7);
+    opacity: 0.34;
+  }
+
+  .sky-spark {
+    position: absolute;
+    color: rgba(221, 168, 40, 0.6);
+    font-size: 19px;
+    animation: twinkle 4.4s ease-in-out infinite;
+  }
+
+  .sky-spark.s1 { top: 18%; left: 5%; animation-delay: -1.2s; }
+  .sky-spark.s2 { top: 33%; right: 7%; font-size: 13px; color: rgba(152, 129, 207, 0.52); animation-delay: -2.7s; }
+  .sky-spark.s3 { top: 64%; left: 3.5%; color: rgba(120, 184, 157, 0.52); animation-delay: -0.4s; }
+  .sky-spark.s4 { top: 73%; right: 4%; font-size: 24px; animation-delay: -3.1s; }
+  .sky-spark.s5 { top: 48%; left: 44%; font-size: 11px; color: rgba(229, 155, 134, 0.5); animation-delay: -2s; }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 34px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 19px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    background: linear-gradient(145deg, #ffe796, #ffc33d);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 0 rgba(214, 150, 24, 0.16), 0 14px 25px rgba(221, 154, 23, 0.2);
+    transform: rotate(-6deg);
+  }
+
+  .brand-badge svg {
+    width: 31px;
+    height: 31px;
+    filter: drop-shadow(0 2px 0 rgba(163, 100, 0, 0.12));
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-kicker {
+    margin: 0 0 3px;
+    color: #b18b55;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+  }
+
+  .ghost-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.64);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(140, 104, 73, 0.07);
+    backdrop-filter: blur(10px);
+    color: #79686d;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .ghost-button:hover {
+    transform: translateY(-2px);
+    background: #fffdf8;
+    color: var(--ink);
+    box-shadow: 0 7px 18px rgba(140, 104, 73, 0.11);
+  }
+
+  .ghost-button.danger {
+    color: #ad6863;
+  }
+
+  .ghost-button svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  .intro-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 22px 3px 17px;
+  }
+
+  .intro-copy {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #7d6b70;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .intro-copy .tiny-star {
+    color: #e8a51a;
+    font-size: 17px;
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+
+  .date-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 31px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.57);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #9a8881;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .panel {
+    position: relative;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    background: rgba(255, 253, 248, 0.9);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.85fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .hero-panel {
+    min-height: 438px;
+    padding: clamp(24px, 3.2vw, 36px);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 22% 24%, rgba(255, 227, 148, 0.31), transparent 15rem),
+      radial-gradient(circle at 87% 86%, rgba(199, 236, 220, 0.35), transparent 13rem),
+      linear-gradient(140deg, #fffefb 0%, #fff9e9 100%);
+  }
+
+  .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(224, 172, 51, 0.16) 1px, transparent 1.5px);
+    background-size: 19px 19px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 74%);
+    opacity: 0.75;
+  }
+
+  .panel-kicker {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: #a4865a;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2.8vw, 32px);
+    margin-top: 4px;
+  }
+
+  .star-stage {
+    position: relative;
+    flex: 0 0 clamp(185px, 23vw, 252px);
+    width: clamp(185px, 23vw, 252px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+
+  .star-halo {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 81, 0.4) 0%, rgba(255, 239, 183, 0.17) 45%, transparent 69%);
+    filter: blur(4px);
+  }
+
+  .star-orbit {
+    position: absolute;
+    inset: 7%;
+    border: 1.5px dashed rgba(221, 162, 40, 0.38);
+    border-radius: 50%;
+    transform: rotate(-18deg) scaleY(0.61);
+    animation: orbitSpin 22s linear infinite;
+  }
+
+  .star-orbit::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    right: 9%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f8c94f;
+    box-shadow: 0 0 0 4px rgba(255, 236, 171, 0.6);
+  }
+
+  .star-float {
+    position: relative;
+    z-index: 2;
+    width: 88%;
+    animation: starBob 4.8s ease-in-out infinite;
+    transform-origin: 50% 54%;
+    will-change: transform;
+  }
+
+  .hero-star {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage-spark {
+    position: absolute;
+    z-index: 3;
+    color: #f4b62d;
+    font-weight: 900;
+    text-shadow: 0 2px 5px rgba(218, 154, 15, 0.18);
+    animation: twinkle 3.1s ease-in-out infinite;
+  }
+
+  .stage-spark.a { top: 9%; right: 10%; font-size: 24px; animation-delay: -1.5s; }
+  .stage-spark.b { bottom: 13%; left: 7%; font-size: 16px; color: #d6b45c; animation-delay: -0.6s; }
+  .stage-spark.c { top: 39%; left: 0; font-size: 10px; color: #b8a3dd; animation-delay: -2.3s; }
+  .stage-spark.d { bottom: 6%; right: 24%; font-size: 12px; color: #8fcab0; animation-delay: -1.8s; }
+
+  .star-stage.burst-add .star-float {
+    animation: starPopAdd 760ms cubic-bezier(0.22, 1.5, 0.42, 1);
+  }
+
+  .star-stage.burst-sub .star-float {
+    animation: starWobbleSub 600ms ease-in-out;
+  }
+
+  .star-particle {
+    position: absolute;
+    z-index: 5;
+    top: 46%;
+    left: 50%;
+    color: #f5b82e;
+    font-size: 16px;
+    line-height: 1;
+    pointer-events: none;
+    animation: particleBurst 900ms ease-out forwards;
+  }
+
+  .star-particle.cool {
+    color: #8eafc1;
+  }
+
+  .star-readout {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .count-caption {
+    margin: 0 0 5px;
+    color: #a18c72;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+  }
+
+  .count-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-left: -4px;
+  }
+
+  .star-count {
+    display: inline-block;
+    color: #4e3d36;
+    font-size: clamp(80px, 11vw, 136px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.08em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 5px 0 rgba(255, 255, 255, 0.78);
+  }
+
+  .count-unit {
+    color: #a38556;
+    font-size: clamp(19px, 2.8vw, 29px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+
+  .star-message {
+    max-width: 340px;
+    margin: 12px 0 0;
+    color: #7c6962;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 25px;
+  }
+
+  .action-button {
+    position: relative;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 66px;
+    padding: 10px 14px;
+    border-radius: 20px;
+    text-align: left;
+    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .action-button .action-icon {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .action-button .action-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .action-button strong {
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .action-button small {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    opacity: 0.72;
+    white-space: nowrap;
+  }
+
+  .action-button.add {
+    color: #5d3a00;
+    background: linear-gradient(135deg, #ffe079, #ffbd35);
+    box-shadow: 0 8px 0 #de9415, 0 15px 26px rgba(221, 148, 19, 0.22);
+  }
+
+  .action-button.add .action-icon {
+    background: rgba(255, 255, 255, 0.43);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .action-button.sub {
+    color: #ffffff;
+    background: linear-gradient(135deg, #b4c8d6, #7f9fb4);
+    box-shadow: 0 8px 0 #617f94, 0 15px 26px rgba(91, 124, 146, 0.21);
+  }
+
+  .action-button.sub .action-icon {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.23);
+  }
+
+  .action-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+  }
+
+  .action-button.add:hover:not(:disabled) {
+    box-shadow: 0 10px 0 #de9415, 0 19px 30px rgba(221, 148, 19, 0.25);
+  }
+
+  .action-button.sub:hover:not(:disabled) {
+    box-shadow: 0 10px 0 #617f94, 0 19px 30px rgba(91, 124, 146, 0.24);
+  }
+
+  .action-button:active:not(:disabled) {
+    top: 5px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.13);
+  }
+
+  .action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    filter: grayscale(0.35);
+    box-shadow: 0 4px 0 rgba(76, 92, 102, 0.15);
+  }
+
+  .goal-panel {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 2.8vw, 31px);
+    background:
+      radial-gradient(circle at 90% 9%, rgba(198, 186, 239, 0.28), transparent 13rem),
+      linear-gradient(155deg, #fffefb 0%, #fbf9ff 58%, #f8fdf9 100%);
+    transition: background 450ms ease;
+  }
+
+  .goal-panel.is-achieved {
+    background:
+      radial-gradient(circle at 88% 8%, rgba(255, 221, 128, 0.34), transparent 14rem),
+      linear-gradient(155deg, #fffefb 0%, #fcfff8 58%, #effbf2 100%);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .panel-head h2,
+  .history-head h2 {
+    margin: 5px 0 0;
+    color: var(--ink);
+    font-size: clamp(21px, 2.1vw, 25px);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .mini-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #efe7db;
+    color: #8a7a6b;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+  }
+
+  .mini-button:hover {
+    transform: translateY(-1px);
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .mini-button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .goal-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 27px 8px 8px;
+    text-align: center;
+  }
+
+  .empty-gift {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    margin-bottom: 15px;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #fff6dc, #ffeab1);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 14px 26px rgba(194, 143, 39, 0.12);
+    font-size: 48px;
+    transform: rotate(-4deg);
+  }
+
+  .empty-gift span {
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    color: #e5aa32;
+    font-size: 17px;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .goal-empty h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .goal-empty p {
+    max-width: 250px;
+    margin: 8px auto 17px;
+    color: #9b8880;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .soft-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: #fff5d4;
+    border: 1px solid #f3dfa7;
+    color: #8e620d;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #f1d99a;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+  }
+
+  .soft-button:hover {
+    transform: translateY(-1px);
+    background: #fff8e3;
+    box-shadow: 0 5px 0 #f1d99a;
+  }
+
+  .soft-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #f1d99a;
+  }
+
+  .goal-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 19px;
+  }
+
+  .reward-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid #f1e6d4;
+    background: rgba(255, 253, 246, 0.83);
+    box-shadow: inset 0 1px 0 #fff;
+  }
+
+  .reward-emoji {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 auto;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffe9bb, #ffd981);
+    font-size: 23px;
+    transform: rotate(-3deg);
+  }
+
+  .reward-copy {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .reward-copy span {
+    color: #a18b74;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .reward-copy strong {
+    overflow-wrap: anywhere;
+    color: #4f3d3f;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+
+  .goal-badge {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #daf5e5;
+    color: #2e815b;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+
+  .progress-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 23px;
+    color: #8e7c79;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .progress-copy strong {
+    color: #5f4d4d;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .progress-copy > span:last-child {
+    color: #b08b43;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    position: relative;
+    height: 17px;
+    margin-top: 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f0e8da;
+    box-shadow: inset 0 2px 4px rgba(133, 104, 72, 0.09), 0 1px 0 #fff;
+  }
+
+  .progress-fill {
+    position: relative;
+    width: 0;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ffd963 0%, #ffbf3d 52%, #ff9f57 100%);
+    box-shadow: 0 0 12px rgba(246, 173, 48, 0.32);
+    transition: width 850ms cubic-bezier(0.2, 0.85, 0.25, 1), background 450ms ease;
+  }
+
+  .goal-panel.is-achieved .progress-fill {
+    background: linear-gradient(90deg, #8fdfb6, #51c08e 52%, #3ea87b);
+    box-shadow: 0 0 14px rgba(80, 189, 139, 0.3);
+  }
+
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.3) 0 8px, transparent 8px 18px);
+    animation: progressShimmer 1.4s linear infinite;
+  }
+
+  .progress-glow {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    width: 27px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.53);
+    filter: blur(1px);
+  }
+
+  .goal-footnote {
+    margin: 14px 0 0;
+    color: #9a8880;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .history-panel {
+    margin-top: 22px;
+    padding: clamp(24px, 3.2vw, 34px);
+  }
+
+  .history-head {
+    align-items: center;
+  }
+
+  .history-head h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: #fff4d3;
+    color: #9b700f;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0;
+    vertical-align: 2px;
+  }
+
+  .history-sort {
+    margin: 12px 0 0;
+    color: #b1a09a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .empty-history {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    padding: 35px 20px 33px;
+    border: 1.5px dashed #ecdfca;
+    border-radius: 22px;
+    background: rgba(255, 252, 244, 0.6);
+    text-align: center;
+  }
+
+  .empty-star {
+    display: grid;
+    place-items: center;
+    width: 69px;
+    height: 69px;
+    margin-bottom: 14px;
+    border-radius: 24px;
+    color: #e4ad2c;
+    background: linear-gradient(145deg, #fff5d8, #ffe8a7);
+    box-shadow: 0 8px 19px rgba(192, 140, 34, 0.12);
+    font-size: 38px;
+    line-height: 1;
+    transform: rotate(-7deg);
+  }
+
+  .empty-history h3 {
+    margin: 0;
+    color: #665456;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+
+  .empty-history p {
+    margin: 8px 0 18px;
+    color: #a28e87;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .history-list {
+    position: relative;
+    margin: 22px 0 0;
+    padding: 2px 0 2px;
+    list-style: none;
+  }
+
+  .history-list::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    border-left: 2px dashed #eadbc4;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 58px;
+    margin-bottom: 15px;
+    animation: recordIn 420ms ease both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 41px;
+    border: 4px solid #fffdf8;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(147, 109, 68, 0.11);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .timeline-dot.plus {
+    background: #ffe2a0;
+    color: #8a5b00;
+  }
+
+  .timeline-dot.minus {
+    background: #dbe7ef;
+    color: #526f82;
+  }
+
+  .record-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 15px 17px;
+    border-radius: 18px;
+    border: 1px solid #f2e9dc;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow-card);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .record-card:hover {
+    transform: translateY(-1px);
+    border-color: #eddfc8;
+    box-shadow: 0 11px 26px rgba(152, 113, 66, 0.09);
+  }
+
+  .record-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .record-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .record-amount {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .record-amount.plus {
+    background: #fff2c9;
+    color: #9e6800;
+  }
+
+  .record-amount.minus {
+    background: #eaf2f7;
+    color: #517085;
+  }
+
+  .record-time {
+    color: #b09e98;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .record-reason {
+    margin: 6px 0 0;
+    color: #57484d;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .record-side {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .thumb-button {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 3px solid #fff6e4;
+    background: #f8efe0;
+    box-shadow: 0 2px 6px rgba(133, 104, 72, 0.1);
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .thumb-button:hover {
+    transform: scale(1.04) rotate(-1deg);
+    border-color: #f5d37d;
+  }
+
+  .thumb-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .record-delete {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    background: #fff7f4;
+    border: 1px solid #f5e6e0;
+    color: #bf8178;
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .record-delete:hover {
+    transform: translateY(-1px);
+    background: #ffede9;
+    color: #ab584f;
+  }
+
+  .record-delete svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .footer-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: #ad9a90;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer-note .lock-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.64);
+    font-size: 10px;
+  }
+
+  /* Modals */
+  .modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 220ms ease, visibility 220ms ease;
+  }
+
+  .modal-layer.is-open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(65, 50, 55, 0.36);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+  }
+
+  .modal-card {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 100%);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 26px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background:
+      radial-gradient(circle at 96% 4%, rgba(255, 228, 152, 0.22), transparent 11rem),
+      #fffdf8;
+    box-shadow: 0 32px 85px rgba(72, 49, 35, 0.27);
+    transform: translateY(16px) scale(0.975);
+    transition: transform 260ms cubic-bezier(0.2, 0.85, 0.3, 1);
+  }
+
+  .modal-layer.is-open .modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f8f1e5;
+    color: #938176;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .modal-close:hover {
+    background: #f3e7d5;
+    color: #5f4c47;
+    transform: rotate(5deg);
+  }
+
+  .modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 38px;
+    margin-bottom: 21px;
+  }
+
+  .modal-symbol {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    flex: 0 0 auto;
+    border-radius: 18px;
+    color: #603e00;
+    background: linear-gradient(145deg, #ffe68c, #ffc23d);
+    box-shadow: 0 7px 16px rgba(209, 144, 17, 0.17);
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .operation-modal[data-mode="remove"] .modal-symbol {
+    color: #fff;
+    background: linear-gradient(145deg, #b5cad8, #7e9eb3);
+    box-shadow: 0 7px 16px rgba(86, 120, 142, 0.19);
+  }
+
+  .modal-kicker {
+    margin: 0 0 3px;
+    color: #ad8f59;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+  }
+
+  .operation-modal[data-mode="remove"] .modal-kicker {
+    color: #7f9aab;
+  }
+
+  .modal-heading h2,
+  .compact-modal > h2 {
+    margin: 0;
+    color: #493b40;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .field {
+    margin-top: 18px;
+  }
+
+  .field:first-of-type {
+    margin-top: 0;
+  }
+
+  .field-label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #5d4c4f;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .field-note {
+    margin-left: auto;
+    color: #b3a093;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .required-mark,
+  .optional-mark {
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+
+  .required-mark {
+    background: #fff0c9;
+    color: #a6700a;
+  }
+
+  .optional-mark {
+    background: #f3eff8;
+    color: #9a87b4;
+  }
+
+  .amount-stepper {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px;
+    border-radius: 18px;
+    border: 1.5px solid #f0e2cc;
+    background: #fffaf0;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .amount-stepper:focus-within {
+    border-color: #e8bc57;
+    box-shadow: 0 0 0 4px rgba(244, 194, 73, 0.13);
+  }
+
+  .operation-modal[data-mode="remove"] .amount-stepper:focus-within {
+    border-color: #97b2c5;
+    box-shadow: 0 0 0 4px rgba(133, 164, 184, 0.14);
+  }
+
+  .step-button {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    border: 1px solid #eee0ca;
+    background: #fff;
+    color: #8b6b32;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 3px 0 #f2e6d3;
+    transition: background 150ms ease, transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  .step-button:hover {
+    background: #fff8e9;
+  }
+
+  .step-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #f2e6d3;
+  }
+
+  .operation-modal[data-mode="remove"] .step-button {
+    color: #5c7d91;
+  }
+
+  .amount-input {
+    width: 100%;
+    min-width: 0;
+    height: 47px;
+    padding: 0 4px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #4d3d40;
+    text-align: center;
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .amount-input::selection {
+    background: #ffe6a2;
+  }
+
+  .quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .quick-chip {
+    min-height: 29px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid #eee1ce;
+    background: #fffdf8;
+    color: #8c7666;
+    font-size: 11px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .quick-chip:hover {
+    border-color: #ebcf8f;
+    background: #fff9e8;
+  }
+
+  .quick-chip.is-active {
+    border-color: #f0c250;
+    background: #ffedb5;
+    color: #805500;
+  }
+
+  .operation-modal[data-mode="remove"] .quick-chip.is-active {
+    border-color: #a7bfd0;
+    background: #eaf2f7;
+    color: #526f82;
+  }
+
+  .quick-chip.reason-chip {
+    min-height: 27px;
+    background: #fbf8f1;
+    color: #9b887b;
+    font-weight: 700;
+  }
+
+  .quick-chip.reason-chip:hover {
+    background: #fff5d9;
+    color: #86651d;
+    border-color: #eedba5;
+  }
+
+  .field-hint {
+    min-height: 16px;
+    margin: 7px 0 0;
+    color: #ad998b;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .field-hint.is-error {
+    color: var(--danger);
+  }
+
+  textarea,
+  .text-input {
+    width: 100%;
+    border-radius: 15px;
+    border: 1.5px solid #eee2d1;
+    background: #fffdf9;
+    color: #4f4145;
+    font-size: 14px;
+    font-weight: 600;
+    outline: 0;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  textarea {
+    min-height: 90px;
+    padding: 12px 13px;
+    resize: vertical;
+    line-height: 1.65;
+  }
+
+  .text-input {
+    height: 48px;
+    padding: 0 13px;
+  }
+
+  textarea::placeholder,
+  .text-input::placeholder {
+    color: #c0b0a6;
+    font-weight: 500;
+  }
+
+  textarea:focus,
+  .text-input:focus {
+    border-color: #e7ba51;
+    background: #fffefb;
+    box-shadow: 0 0 0 4px rgba(241, 190, 73, 0.13);
+  }
+
+  .operation-modal[data-mode="remove"] textarea:focus {
+    border-color: #94b0c4;
+    box-shadow: 0 0 0 4px rgba(133, 164, 184, 0.14);
+  }
+
+  textarea[aria-invalid="true"] {
+    border-color: #e4a49d;
+  }
+
+  .textarea-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+    color: #b4a198;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .field-error {
+    min-height: 16px;
+    margin: 6px 0 0;
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .upload-zone {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 69px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1.5px dashed #e6d6bd;
+    background: #fffbf4;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+  }
+
+  .upload-zone:hover {
+    transform: translateY(-1px);
+    border-color: #e6be64;
+    background: #fff8e8;
+  }
+
+  .upload-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    background: #fff0c9;
+    font-size: 21px;
+  }
+
+  .upload-copy {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .upload-copy strong {
+    color: #7b6657;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .upload-copy small {
+    color: #b49f8e;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .upload-arrow {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    background: #fff7e7;
+    color: #b78b36;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .compress-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 10px 13px;
+    border: 1px solid #f1e5d2;
+    border-radius: 15px;
+    background: #fffbf3;
+    color: #998375;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border: 2.5px solid #f5e4bc;
+    border-top-color: #d99e2d;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .screenshot-preview {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 68px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid #f0dfc0;
+    background: #fffaf0;
+  }
+
+  .screenshot-preview img {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    border: 2px solid #fff;
+    background: #f5ecdc;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(129, 100, 66, 0.12);
+  }
+
+  .screenshot-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .screenshot-info strong {
+    color: #735f52;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .screenshot-info span {
+    color: #ac9788;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .remove-image {
+    min-height: 31px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: #fff2ee;
+    color: #b36d63;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .remove-image:hover {
+    background: #ffe9e3;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 23px;
+  }
+
+  .cancel-button,
+  .submit-button,
+  .danger-button,
+  .warning-button {
+    min-height: 51px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 900;
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease, opacity 150ms ease;
+  }
+
+  .cancel-button {
+    flex: 0 0 auto;
+    padding: 0 19px;
+    background: #f8f2e8;
+    border: 1px solid #f0e4d2;
+    color: #958175;
+  }
+
+  .cancel-button:hover {
+    background: #f5ecdf;
+  }
+
+  .submit-button {
+    flex: 1;
+    color: #5b3a00;
+    background: linear-gradient(135deg, #ffe079, #ffbd35);
+    box-shadow: 0 4px 0 #dfa020;
+  }
+
+  .operation-modal[data-mode="remove"] .submit-button {
+    color: #fff;
+    background: linear-gradient(135deg, #aec4d2, #7d9eb3);
+    box-shadow: 0 4px 0 #648195;
+  }
+
+  .submit-button:hover:not(:disabled),
+  .danger-button:hover:not(:disabled),
+  .warning-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.015);
+  }
+
+  .submit-button:active:not(:disabled),
+  .danger-button:active:not(:disabled),
+  .warning-button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .submit-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.44;
+    filter: grayscale(0.3);
+    box-shadow: none;
+  }
+
+  .goal-number-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1.5px solid #eee2d1;
+    background: #fffaf0;
+  }
+
+  .goal-number-row:focus-within {
+    border-color: #e8bc57;
+    box-shadow: 0 0 0 4px rgba(244, 194, 73, 0.13);
+  }
+
+  .goal-number-row input {
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #4f3e41;
+    font-size: 28px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .goal-number-row > span {
+    color: #a78d75;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .goal-tip {
+    margin-top: 18px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: #fff8e6;
+    color: #9b7b3b;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .compact-modal {
+    width: min(470px, 100%);
+  }
+
+  .delete-symbol {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 19px;
+    background: #fff1ed;
+    font-size: 27px;
+  }
+
+  .modal-sub {
+    margin: 8px 0 0;
+    color: #99857e;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .delete-summary {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid #f1e5d5;
+    background: #fffbf4;
+  }
+
+  .delete-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .delete-summary time {
+    color: #b19f98;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .delete-summary p {
+    margin: 8px 0 0;
+    color: #5c4c50;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .delete-summary img {
+    width: 100%;
+    max-height: 120px;
+    margin-top: 10px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .choice-fieldset {
+    margin: 18px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .choice-fieldset legend {
+    margin-bottom: 8px;
+    color: #5c4c4f;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .choice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #eee2d2;
+    background: #fffdf8;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+  }
+
+  .choice-card:has(input:checked) {
+    border-color: #e8c15e;
+    background: #fff9e9;
+  }
+
+  .choice-card:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .choice-card input {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    flex: 0 0 auto;
+    accent-color: #dda32a;
+  }
+
+  .choice-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .choice-copy strong {
+    color: #5c4b4e;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .choice-copy span {
+    color: #a28e84;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .rollback-warning {
+    margin: 8px 0 0;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #fff5e5;
+    color: #9a7134;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .danger-button {
+    flex: 1;
+    color: #fff;
+    background: linear-gradient(135deg, #df8178, #c65b54);
+    box-shadow: 0 4px 0 #a44741;
+  }
+
+  .warning-button {
+    flex: 1;
+    color: #fff;
+    background: linear-gradient(135deg, #f0ae63, #df8444);
+    box-shadow: 0 4px 0 #b9652e;
+  }
+
+  .clear-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+
+  .clear-symbol {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border-radius: 17px;
+    background: #fff0e7;
+    font-size: 25px;
+  }
+
+  .clear-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.035em;
+  }
+
+  .clear-warning {
+    padding: 14px;
+    border-radius: 15px;
+    background: #fff7f1;
+    border: 1px solid #f6e3d6;
+    color: #896b5e;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .clear-warning strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #755344;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .clear-warning ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .clear-finish {
+    padding: 4px 0;
+    text-align: center;
+  }
+
+  .danger-symbol {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 14px;
+    border-radius: 21px;
+    background: #fff0ec;
+    font-size: 30px;
+  }
+
+  .clear-finish h2 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -0.035em;
+  }
+
+  .clear-finish .modal-sub {
+    max-width: 320px;
+    margin: 9px auto 0;
+  }
+
+  .clear-finish .modal-actions {
+    margin-top: 23px;
+  }
+
+  /* Image viewer */
+  .image-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  .image-layer.is-open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .image-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 32, 36, 0.76);
+    backdrop-filter: blur(7px);
+  }
+
+  .image-close {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: 20px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .image-close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  #lightboxImage {
+    position: relative;
+    z-index: 1;
+    max-width: min(960px, 92vw);
+    max-height: 82vh;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    object-fit: contain;
+  }
+
+  /* Celebration */
+  .celebration-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    background: rgba(255, 248, 231, 0.64);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: opacity 250ms ease, visibility 250ms ease;
+  }
+
+  .celebration-layer.is-open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  #confettiCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .celebration-card {
+    position: relative;
+    z-index: 2;
+    width: min(430px, 100%);
+    overflow: hidden;
+    padding: 34px 27px 27px;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 221, 119, 0.45), transparent 15rem),
+      linear-gradient(160deg, #fffef8, #fff7dd);
+    box-shadow: 0 35px 90px rgba(103, 65, 27, 0.28);
+    text-align: center;
+    transform: scale(0.82) translateY(16px);
+    opacity: 0;
+  }
+
+  .celebration-layer.is-open .celebration-card {
+    animation: celebrationIn 650ms cubic-bezier(0.18, 1.25, 0.35, 1) forwards;
+  }
+
+  .celebration-rays {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    width: 360px;
+    height: 360px;
+    margin-left: -180px;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 200, 65, 0.18) 0deg 8deg, transparent 8deg 24deg);
+    border-radius: 50%;
+    mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+    animation: raysSpin 18s linear infinite;
+  }
+
+  .celebration-badge {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 14px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff0b4, #ffca45);
+    box-shadow: 0 10px 0 rgba(218, 152, 24, 0.16), 0 20px 35px rgba(213, 146, 24, 0.22);
+    font-size: 43px;
+    transform: rotate(-5deg);
+    animation: badgeBob 2.4s ease-in-out infinite;
+  }
+
+  .celebration-kicker {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 5px;
+    color: #b2873b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.19em;
+  }
+
+  .celebration-card h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #4b3933;
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .celebration-copy {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    color: #88715f;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .celebration-copy strong {
+    color: #d48d13;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .celebration-reward {
+    position: relative;
+    z-index: 1;
+    margin: 18px auto 22px;
+    padding: 13px 15px;
+    max-width: 330px;
+    border-radius: 16px;
+    border: 1px solid #f1dfaf;
+    background: rgba(255, 252, 238, 0.85);
+    color: #806126;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .celebration-reward strong {
+    color: #5b4322;
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .celebration-button {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 53px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffdf72, #ffb82d);
+    color: #5a3900;
+    font-size: 15px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #dd9618;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .celebration-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 0 #dd9618;
+  }
+
+  .celebration-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #dd9618;
+  }
+
+  /* Toast */
+  .toast-region {
+    position: fixed;
+    z-index: 300;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: min(420px, calc(100% - 32px));
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: rgba(66, 51, 53, 0.94);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(65, 44, 37, 0.2);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .toast .toast-icon {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.17);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .toast.success .toast-icon {
+    background: rgba(137, 225, 177, 0.23);
+    color: #c7f7dc;
+  }
+
+  .toast.error .toast-icon {
+    background: rgba(255, 151, 142, 0.2);
+    color: #ffd1cc;
+  }
+
+  .toast.info .toast-icon {
+    background: rgba(178, 207, 235, 0.2);
+    color: #d6e9ff;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.4; transform: scale(0.88) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(8deg); }
+  }
+
+  @keyframes orbitSpin {
+    from { transform: rotate(-18deg) scaleY(0.61); }
+    to { transform: rotate(342deg) scaleY(0.61); }
+  }
+
+  @keyframes starBob {
+    0%, 100% { transform: translateY(0) rotate(-2.4deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+  }
+
+  @keyframes starPopAdd {
+    0% { transform: scale(1) rotate(-2deg); }
+    28% { transform: scale(1.17) rotate(-6deg); }
+    56% { transform: scale(0.95) rotate(3deg); }
+    78% { transform: scale(1.045) rotate(-1deg); }
+    100% { transform: scale(1) rotate(-2.4deg); }
+  }
+
+  @keyframes starWobbleSub {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    22% { transform: scale(0.91) rotate(-6deg); }
+    45% { transform: scale(0.96) rotate(5deg); }
+    68% { transform: scale(0.94) rotate(-4deg); }
+    85% { transform: scale(0.99) rotate(2deg); }
+  }
+
+  @keyframes particleBurst {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+    22% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.12) rotate(var(--rot)); }
+  }
+
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  @keyframes progressShimmer {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  @keyframes recordIn {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes celebrationIn {
+    0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+    65% { opacity: 1; transform: scale(1.025) translateY(-2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes badgeBob {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+  }
+
+  @keyframes raysSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 960px) {
+    .top-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-panel {
+      min-height: 0;
+    }
+
+    .goal-panel {
+      min-height: 340px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .app-shell {
+      width: min(100% - 28px, 1160px);
+      padding: 17px 0 27px;
+    }
+
+    .topbar {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 47px;
+      height: 47px;
+      border-radius: 16px;
+    }
+
+    .brand-badge svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+    }
+
+    .brand-kicker {
+      font-size: 9px;
+    }
+
+    .topbar-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ghost-button {
+      width: 100%;
+      min-height: 40px;
+    }
+
+    .intro-row {
+      margin: 17px 2px 13px;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .intro-copy {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .date-chip {
+      display: none;
+    }
+
+    .panel {
+      border-radius: 24px;
+    }
+
+    .hero-panel {
+      padding: 21px 18px 19px;
+    }
+
+    .hero-body {
+      flex-direction: column;
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .star-stage {
+      flex: none;
+      width: 194px;
+      margin: -5px auto -3px;
+    }
+
+    .star-readout {
+      width: 100%;
+      text-align: center;
+    }
+
+    .count-caption {
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .count-line {
+      justify-content: center;
+      margin-left: 0;
+    }
+
+    .star-count {
+      font-size: 80px;
+    }
+
+    .count-unit {
+      font-size: 20px;
+    }
+
+    .star-message {
+      max-width: 310px;
+      margin: 9px auto 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .action-button {
+      min-height: 59px;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 17px;
+    }
+
+    .action-button .action-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 23px;
+    }
+
+    .action-button strong {
+      font-size: 15px;
+    }
+
+    .action-button small {
+      font-size: 9px;
+    }
+
+    .goal-panel {
+      min-height: 310px;
+      padding: 21px 18px 22px;
+    }
+
+    .panel-head h2,
+    .history-head h2 {
+      font-size: 21px;
+    }
+
+    .goal-content {
+      padding-top: 17px;
+    }
+
+    .goal-empty {
+      padding-top: 20px;
+    }
+
+    .empty-gift {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 12px;
+      border-radius: 28px;
+      font-size: 39px;
+    }
+
+    .history-panel {
+      margin-top: 16px;
+      padding: 21px 17px 19px;
+    }
+
+    .history-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .history-sort {
+      margin-top: 6px;
+      font-size: 10px;
+    }
+
+    .history-list {
+      margin-top: 19px;
+    }
+
+    .history-list::before {
+      left: 16px;
+    }
+
+    .timeline-item {
+      padding-left: 44px;
+      margin-bottom: 11px;
+    }
+
+    .timeline-dot {
+      top: 12px;
+      left: -2px;
+      width: 34px;
+      height: 34px;
+      border-width: 3px;
+      font-size: 17px;
+    }
+
+    .record-card {
+      gap: 9px;
+      padding: 12px;
+      border-radius: 15px;
+    }
+
+    .record-reason {
+      font-size: 13px;
+    }
+
+    .record-side {
+      flex-direction: column-reverse;
+      gap: 5px;
+    }
+
+    .thumb-button {
+      width: 45px;
+      height: 45px;
+      border-radius: 11px;
+      border-width: 2px;
+    }
+
+    .record-delete {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+    }
+
+    .record-delete svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .empty-history {
+      margin-top: 17px;
+      padding: 28px 14px 27px;
+    }
+
+    .footer-note {
+      align-items: flex-start;
+      margin-top: 16px;
+      font-size: 10px;
+    }
+
+    .modal-layer {
+      padding: 10px;
+      align-items: end;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-height: calc(100dvh - 20px);
+      padding: 21px 18px 19px;
+      border-radius: 24px 24px 20px 20px;
+    }
+
+    .modal-close {
+      top: 13px;
+      right: 13px;
+      width: 33px;
+      height: 33px;
+    }
+
+    .modal-heading {
+      gap: 11px;
+      margin-bottom: 17px;
+    }
+
+    .modal-symbol {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      font-size: 27px;
+    }
+
+    .modal-heading h2 {
+      font-size: 22px;
+    }
+
+    .modal-kicker {
+      font-size: 9px;
+    }
+
+    .field {
+      margin-top: 15px;
+    }
+
+    .field-label-row {
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .step-button {
+      width: 43px;
+      height: 43px;
+    }
+
+    .amount-input {
+      height: 43px;
+      font-size: 26px;
+    }
+
+    .modal-actions {
+      margin-top: 19px;
+      gap: 8px;
+    }
+
+    .cancel-button,
+    .submit-button,
+    .danger-button,
+    .warning-button {
+      min-height: 48px;
+      font-size: 13px;
+    }
+
+    .cancel-button {
+      padding: 0 15px;
+    }
+
+    .toast-region {
+      bottom: max(14px, env(safe-area-inset-bottom));
+      width: min(400px, calc(100% - 24px));
+    }
+
+    .toast {
+      font-size: 11px;
+      padding: 9px 13px;
+    }
+
+    .celebration-card {
+      padding: 29px 20px 22px;
+      border-radius: 26px;
+    }
+
+    .celebration-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      font-size: 37px;
+    }
+
+    .celebration-card h2 {
+      font-size: 27px;
+    }
+
+    .celebration-reward {
+      margin: 15px auto 18px;
+    }
+
+    .image-layer {
+      padding: 14px;
+    }
+
+    #lightboxImage {
+      max-width: 94vw;
+      max-height: 78vh;
+      border-radius: 13px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .action-button small {
+      display: none;
+    }
+
+    .action-button {
+      min-height: 54px;
+    }
+
+    .star-count {
+      font-size: 72px;
+    }
+
+    .record-meta {
+      gap: 5px;
+    }
+
+    .record-time {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="background-decor" aria-hidden="true">
+  <span class="cloud cloud-a"></span>
+  <span class="cloud cloud-b"></span>
+  <span class="cloud cloud-c"></span>
+  <span class="sky-spark s1">✦</span>
+  <span class="sky-spark s2">✦</span>
+  <span class="sky-spark s3">✦</span>
+  <span class="sky-spark s4">✦</span>
+  <span class="sky-spark s5">✦</span>
+</div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 2.9 24.78 13.05 35.93 14.37 27.64 22.03 29.92 33.05 20 27.38 10.08 33.05 12.36 22.03 4.07 14.37 15.22 13.05 20 2.9Z" fill="#FFF9DD" stroke="#E5A00F" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="16.7" cy="18.4" r="1.2" fill="#8D5B00"/>
+          <circle cx="23.3" cy="18.4" r="1.2" fill="#8D5B00"/>
+          <path d="M17.1 22.2c1.7 1.55 4.1 1.55 5.8 0" stroke="#8D5B00" stroke-width="1.45" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <p class="brand-kicker">LITTLE STAR JAR</p>
+        <h1>小星星激励记录</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="ghost-button" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M5 16.5v2A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>导出数据</span>
+      </button>
+      <button type="button" class="ghost-button danger" id="clearBtn">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7m-8.5 0 .65 12.1A1.8 1.8 0 0 0 9 20.8h6a1.8 1.8 0 0 0 1.8-1.7L17.5 7M10 11v5.5M14 11v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span>清空数据</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="intro-row">
+    <p class="intro-copy"><span class="tiny-star" aria-hidden="true">✦</span>把每一次小小的努力，都变成闪闪发光的星星。</p>
+    <span class="date-chip" id="todayChip"></span>
+  </div>
+
+  <main>
+    <div class="top-grid">
+      <section class="panel hero-panel" aria-labelledby="jarTitle">
+        <p class="panel-kicker" id="jarTitle">🌟 我的星星罐</p>
+        <div class="hero-body">
+          <div class="star-stage" id="starStage" aria-hidden="true">
+            <span class="star-halo"></span>
+            <span class="star-orbit"></span>
+            <span class="stage-spark a">✦</span>
+            <span class="stage-spark b">✦</span>
+            <span class="stage-spark c">✦</span>
+            <span class="stage-spark d">✦</span>
+            <div class="star-float">
+              <svg class="hero-star" viewBox="0 0 240 240" role="img" aria-label="一颗微笑的金色星星">
+                <defs>
+                  <linearGradient id="starBodyGradient" x1="38" y1="24" x2="188" y2="216" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#FFE98F"/>
+                    <stop offset="0.5" stop-color="#FFD052"/>
+                    <stop offset="1" stop-color="#F4AD24"/>
+                  </linearGradient>
+                  <radialGradient id="starGlow" cx="0" cy="0" r="1" gradientTransform="translate(120 116) rotate(90) scale(111)" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFF7CF" stop-opacity="0.8"/>
+                    <stop offset="1" stop-color="#FFF7CF" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="starDrop" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#C68316" flood-opacity="0.24"/>
+                  </filter>
+                </defs>
+                <circle cx="120" cy="120" r="106" fill="url(#starGlow)"/>
+                <path d="M120 25 146.5 83.6 210.4 90.6 162.8 133.9 175.8 196.9 120 165 64.2 196.9 77.2 133.9 29.6 90.6 93.5 83.6 120 25Z" fill="url(#starBodyGradient)" stroke="#F2B436" stroke-width="7" stroke-linejoin="round" filter="url(#starDrop)"/>
+                <path d="M78.5 74.5 120 39l14.5 31.5" fill="none" stroke="#FFF4C0" stroke-width="5" stroke-linecap="round" opacity="0.62"/>
+                <ellipse cx="94" cy="125" rx="6.2" ry="8" fill="#5B3D1D"/>
+                <ellipse cx="146" cy="125" rx="6.2" ry="8" fill="#5B3D1D"/>
+                <circle cx="96" cy="122.2" r="1.8" fill="#FFF9E8" opacity="0.92"/>
+                <circle cx="148" cy="122.2" r="1.8" fill="#FFF9E8" opacity="0.92"/>
+                <ellipse cx="82" cy="143" rx="10" ry="5.2" fill="#FF9C88" opacity="0.55"/>
+                <ellipse cx="158" cy="143" rx="10" ry="5.2" fill="#FF9C88" opacity="0.55"/>
+                <path d="M108 141c7.2 8.1 16.8 8.1 24 0" fill="none" stroke="#5B3D1D" stroke-width="5" stroke-linecap="round"/>
+                <path d="M53 62c2.4-5.9 8.2-9.1 14.5-8.9" fill="none" stroke="#FFF6CF" stroke-width="4.5" stroke-linecap="round" opacity="0.74"/>
+              </svg>
+            </div>
+          </div>
+          <div class="star-readout">
+            <p class="count-caption">现在一共有</p>
+            <div class="count-line">
+              <span class="star-count" id="starCount" aria-hidden="true">0</span>
+              <span class="count-unit">颗星星</span>
+            </div>
+            <p class="star-message" id="starMessage">星星罐空空的，先来点亮第一颗星星吧。</p>
+            <p class="sr-only" id="starAnnouncement" aria-live="polite">当前共有 0 颗星星</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="action-button add" id="addStarBtn">
+            <span class="action-icon" aria-hidden="true">+</span>
+            <span class="action-copy">
+              <strong>加星星</strong>
+              <small>记录一次好表现</small>
+            </span>
+          </button>
+          <button type="button" class="action-button sub" id="subStarBtn">
+            <span class="action-icon" aria-hidden="true">−</span>
+            <span class="action-copy">
+              <strong>减星星</strong>
+              <small>记录需要改进的事</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel goal-panel" id="goalPanel" aria-labelledby="goalTitle">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">🎁 心愿目标</p>
+            <h2 id="goalTitle">攒星星，换快乐</h2>
+          </div>
+          <button type="button" class="mini-button" id="editGoalBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m14.4 5.6 4 4M5 19l1-4.2L16.8 4a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L9.2 18 5 19Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            修改
+          </button>
+        </div>
+
+        <div class="goal-empty" id="goalEmpty">
+          <div class="empty-gift" aria-hidden="true">🎁<span>✦</span></div>
+          <h3>还没有许下心愿</h3>
+          <p>设一个目标，让每一颗星星都有方向。</p>
+          <button type="button" class="soft-button" id="createGoalBtn">许下一个心愿</button>
+        </div>
+
+        <div class="goal-content" id="goalContent" hidden>
+          <div class="reward-block">
+            <span class="reward-emoji" aria-hidden="true">🎁</span>
+            <div class="reward-copy">
+              <span>达成后兑换</span>
+              <strong id="goalReward"></strong>
+            </div>
+            <span class="goal-badge" id="goalBadge" hidden>已达成</span>
+          </div>
+          <div class="progress-copy">
+            <span>已收集 <strong id="goalCurrent">0</strong> / <strong id="goalTarget">100</strong> 颗</span>
+            <span id="goalRemain">还差 100 颗</span>
+          </div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="星星目标进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill">
+              <span class="progress-glow"></span>
+            </div>
+          </div>
+          <p class="goal-footnote" id="goalFootnote">每一点进步，都在靠近心愿。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel history-panel" id="history" aria-labelledby="historyTitle">
+      <div class="panel-head history-head">
+        <div>
+          <p class="panel-kicker">📖 成长足迹</p>
+          <h2 id="historyTitle">星星日记 <span class="count-badge" id="recordCount">0 条</span></h2>
+        </div>
+        <p class="history-sort">最新记录在最上面</p>
+      </div>
+
+      <div class="empty-history" id="emptyHistory">
+        <div class="empty-star" aria-hidden="true">★</div>
+        <h3>第一颗星星，等你来点亮</h3>
+        <p>点击“加星星”，把今天的好表现记下来吧。</p>
+        <button type="button" class="soft-button" id="emptyAddBtn">记录第一颗星星</button>
+      </div>
+
+      <ol class="history-list" id="historyList" hidden></ol>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span class="lock-icon" aria-hidden="true">⌂</span>
+    <span>数据只保存在这台设备的浏览器里 · 小小努力，大大成长</span>
+  </footer>
+</div>
+
+<!-- 加/减星星弹窗 -->
+<div class="modal-layer" id="operationModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="operationModal"></div>
+  <section class="modal-card operation-modal" role="dialog" aria-modal="true" aria-labelledby="operationTitle">
+    <button type="button" class="modal-close" data-close="operationModal" aria-label="关闭">×</button>
+    <div class="modal-heading">
+      <div class="modal-symbol" id="operationSymbol" aria-hidden="true">+</div>
+      <div>
+        <p class="modal-kicker" id="operationKicker">记录一次进步</p>
+        <h2 id="operationTitle">加星星</h2>
+      </div>
+    </div>
+
+    <form id="operationForm" novalidate>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="starAmount">星星数量</label>
+          <span class="field-note" id="amountLimit">一次最多 9999 颗</span>
+        </div>
+        <div class="amount-stepper">
+          <button type="button" class="step-button" id="decreaseAmount" aria-label="减少数量">−</button>
+          <input class="amount-input" id="starAmount" type="text" inputmode="numeric" pattern="[0-9]*" value="1" autocomplete="off" aria-describedby="amountHint">
+          <button type="button" class="step-button" id="increaseAmount" aria-label="增加数量">+</button>
+        </div>
+        <div class="quick-row" id="amountPresets" aria-label="快捷数量"></div>
+        <p class="field-hint" id="amountHint">请输入大于 0 的整数。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label for="starReason">这次的原因</label>
+          <span class="required-mark">必填</span>
+        </div>
+        <textarea id="starReason" maxlength="80" placeholder="例如：主动完成作业 / 帮忙做家务 / 撒谎扣星" aria-describedby="reasonError reasonCounter" required></textarea>
+        <div class="textarea-meta">
+          <span>写下具体原因，成长更有迹可循</span>
+          <span id="reasonCounter">0 / 80</span>
+        </div>
+        <div class="quick-row" id="reasonPresets" aria-label="快捷原因"></div>
+        <p class="field-error" id="reasonError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <span>凭证截图</span>
+          <span class="optional-mark">选填</span>
+        </div>
+        <input id="screenshotInput" type="file" accept="image/*" hidden>
+        <label class="upload-zone" id="uploadZone" for="screenshotInput">
+          <span class="upload-icon" aria-hidden="true">📷</span>
+          <span class="upload-copy">
+            <strong>上传一张截图</strong>
+            <small>会自动压缩，图片只保存在本机</small>
+          </span>
+          <span class="upload-arrow" aria-hidden="true">＋</span>
+        </label>
+        <div class="compress-state" id="compressState" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>图片压缩中，稍等一下…</span>
+        </div>
+        <div class="screenshot-preview" id="screenshotPreview" hidden>
+          <img id="screenshotThumb" alt="凭证截图预览">
+          <div class="screenshot-info">
+            <strong>已添加凭证</strong>
+            <span id="screenshotMeta">图片已压缩</span>
+          </div>
+          <button type="button" class="remove-image" id="removeScreenshot">移除</button>
+        </div>
+        <p class="field-error" id="imageError" role="alert"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-button" data-close="operationModal">再想想</button>
+        <button type="submit" class="submit-button add" id="operationSubmit" disabled>确认加星星</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 目标设置弹窗 -->
+<div class="modal-layer" id="goalModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="goalModal"></div>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <button type="button" class="modal-close" data-close="goalModal" aria-label="关闭">×</button>
+    <div class="modal-heading">
+      <div class="modal-symbol" aria-hidden="true">🎁</div>
+      <div>
+        <p class="modal-kicker">许下一个小心愿</p>
+        <h2 id="goalModalTitle">设置星星目标</h2>
+      </div>
+    </div>
+
+    <form id="goalForm" novalidate>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="goalTargetInput">想要攒多少颗星星？</label>
+          <span class="required-mark">必填</span>
+        </div>
+        <div class="goal-number-row">
+          <input id="goalTargetInput" type="text" inputmode="numeric" pattern="[0-9]*" value="100" maxlength="5" autocomplete="off" aria-describedby="goalError">
+          <span>颗</span>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label-row">
+          <label for="goalRewardInput">达成的奖励是什么？</label>
+          <span class="required-mark">必填</span>
+        </div>
+        <input class="text-input" id="goalRewardInput" type="text" maxlength="30" placeholder="例如：去游乐园、看一场电影" autocomplete="off" aria-describedby="goalError">
+        <div class="quick-row" id="rewardPresets" aria-label="奖励灵感">
+          <button type="button" class="quick-chip" data-reward="去游乐园">去游乐园</button>
+          <button type="button" class="quick-chip" data-reward="看一场电影">看一场电影</button>
+          <button type="button" class="quick-chip" data-reward="买一本喜欢的书">买一本喜欢的书</button>
+          <button type="button" class="quick-chip" data-reward="吃一次冰淇淋">吃一次冰淇淋</button>
+        </div>
+        <p class="field-error" id="goalError" role="alert"></p>
+      </div>
+      <div class="goal-tip">💡 目标可以随时修改，已经收集的星星不会消失。</div>
+      <div class="modal-actions">
+        <button type="button" class="cancel-button" data-close="goalModal">取消</button>
+        <button type="submit" class="submit-button add" id="goalSubmit" disabled>保存心愿</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 删除记录弹窗 -->
+<div class="modal-layer" id="deleteModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="deleteModal"></div>
+  <section class="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <button type="button" class="modal-close" data-close="deleteModal" aria-label="关闭">×</button>
+    <div class="delete-symbol" aria-hidden="true">🗑️</div>
+    <h2 id="deleteTitle">要删除这条记录吗？</h2>
+    <p class="modal-sub">删除后，这条日记和它的截图都会消失。</p>
+
+    <div class="delete-summary">
+      <div class="delete-summary-top">
+        <span class="record-amount" id="deleteSummaryAmount"></span>
+        <time id="deleteSummaryTime"></time>
+      </div>
+      <p id="deleteSummaryReason"></p>
+      <img id="deleteSummaryImage" alt="凭证截图缩略图" hidden>
+    </div>
+
+    <fieldset class="choice-fieldset">
+      <legend>星星总数要一起回滚吗？</legend>
+      <label class="choice-card" for="rollbackYes">
+        <input type="radio" id="rollbackYes" name="rollback" value="yes">
+        <span class="choice-copy">
+          <strong>同时回滚星星数</strong>
+          <span id="rollbackYesDesc">删除记录，并恢复它影响的星星数</span>
+        </span>
+      </label>
+      <label class="choice-card" for="rollbackNo">
+        <input type="radio" id="rollbackNo" name="rollback" value="no" checked>
+        <span class="choice-copy">
+          <strong>只删除记录</strong>
+          <span id="rollbackNoDesc">星星总数保持不变</span>
+        </span>
+      </label>
+    </fieldset>
+    <p class="rollback-warning" id="rollbackWarning" hidden></p>
+
+    <div class="modal-actions">
+      <button type="button" class="cancel-button" data-close="deleteModal">取消</button>
+      <button type="button" class="danger-button" id="confirmDelete">只删除记录</button>
+    </div>
+  </section>
+</div>
+
+<!-- 清空数据弹窗 -->
+<div class="modal-layer" id="clearModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close="clearModal"></div>
+  <section class="modal-card compact-modal" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+    <button type="button" class="modal-close" data-close="clearModal" aria-label="关闭">×</button>
+
+    <div id="clearStepOne">
+      <div class="clear-heading">
+        <div class="clear-symbol" aria-hidden="true">🧹</div>
+        <div>
+          <p class="modal-kicker">整理一下星星罐</p>
+          <h2 id="clearTitle">要清空全部数据吗？</h2>
+        </div>
+      </div>
+      <div class="clear-warning">
+        <strong>这些数据会被永久删除：</strong>
+        <ul>
+          <li>星星罐里的所有星星</li>
+          <li>已经许下的心愿目标</li>
+          <li>全部星星日记和上传的截图</li>
+        </ul>
+      </div>
+      <p class="modal-sub">清空后无法恢复，建议先点“导出数据”留一份备份。</p>
+      <div class="modal-actions">
+        <button type="button" class="cancel-button" data-close="clearModal">先不清空</button>
+        <button type="button" class="warning-button" id="clearContinue">继续</button>
+      </div>
+    </div>
+
+    <div class="clear-finish" id="clearStepTwo" hidden>
+      <div class="danger-symbol" aria-hidden="true">⚠️</div>
+      <h2>最后确认一次</h2>
+      <p class="modal-sub">确定要清空全部星星、目标和 <strong id="clearRecordCount">0</strong> 条日记吗？此操作无法撤销。</p>
+      <div class="modal-actions">
+        <button type="button" class="cancel-button" id="clearBack">返回</button>
+        <button type="button" class="danger-button" id="clearFinal">确认永久清空</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 图片预览 -->
+<div class="image-layer" id="imageModal" aria-hidden="true">
+  <div class="image-backdrop" data-close="imageModal"></div>
+  <button type="button" class="image-close" data-close="imageModal" aria-label="关闭大图">×</button>
+  <img id="lightboxImage" alt="凭证截图大图">
+</div>
+
+<!-- 目标达成庆祝 -->
+<div class="celebration-layer" id="celebrationLayer" aria-hidden="true">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="celebration-card" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+    <div class="celebration-rays" aria-hidden="true"></div>
+    <div class="celebration-badge" aria-hidden="true">🎉</div>
+    <p class="celebration-kicker">MISSION COMPLETE</p>
+    <h2 id="celebrationTitle">哇，目标达成啦！</h2>
+    <p class="celebration-copy">你已经集齐 <strong id="celebrationStars">100</strong> 颗星星</p>
+    <div class="celebration-reward">可以兑换 <strong id="celebrationReward">去游乐园</strong> 啦！</div>
+    <button type="button" class="celebration-button" id="closeCelebration">收下这份快乐 ✨</button>
+  </div>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'little-star-reward-record.v1';
+  const MAX_ADD_AMOUNT = 9999;
+  const MAX_GOAL = 99999;
+  const MAX_IMAGE_BYTES = 300 * 1024;
+
+  const $ = (id) => document.getElementById(id);
+
+  const ui = {
+    starStage: $('starStage'),
+    starCount: $('starCount'),
+    starMessage: $('starMessage'),
+    starAnnouncement: $('starAnnouncement'),
+    addStarBtn: $('addStarBtn'),
+    subStarBtn: $('subStarBtn'),
+    todayChip: $('todayChip'),
+
+    goalPanel: $('goalPanel'),
+    goalEmpty: $('goalEmpty'),
+    goalContent: $('goalContent'),
+    goalReward: $('goalReward'),
+    goalBadge: $('goalBadge'),
+    goalCurrent: $('goalCurrent'),
+    goalTarget: $('goalTarget'),
+    goalRemain: $('goalRemain'),
+    progressTrack: $('progressTrack'),
+    progressFill: $('progressFill'),
+    goalFootnote: $('goalFootnote'),
+    editGoalBtn: $('editGoalBtn'),
+    createGoalBtn: $('createGoalBtn'),
+
+    recordCount: $('recordCount'),
+    emptyHistory: $('emptyHistory'),
+    historyList: $('historyList'),
+    emptyAddBtn: $('emptyAddBtn'),
+
+    exportBtn: $('exportBtn'),
+    clearBtn: $('clearBtn'),
+
+    operationModal: $('operationModal'),
+    operationForm: $('operationForm'),
+    operationTitle: $('operationTitle'),
+    operationKicker: $('operationKicker'),
+    operationSymbol: $('operationSymbol'),
+    starAmount: $('starAmount'),
+    decreaseAmount: $('decreaseAmount'),
+    increaseAmount: $('increaseAmount'),
+    amountPresets: $('amountPresets'),
+    amountHint: $('amountHint'),
+    amountLimit: $('amountLimit'),
+    starReason: $('starReason'),
+    reasonCounter: $('reasonCounter'),
+    reasonPresets: $('reasonPresets'),
+    reasonError: $('reasonError'),
+    screenshotInput: $('screenshotInput'),
+    uploadZone: $('uploadZone'),
+    compressState: $('compressState'),
+    screenshotPreview: $('screenshotPreview'),
+    screenshotThumb: $('screenshotThumb'),
+    screenshotMeta: $('screenshotMeta'),
+    removeScreenshot: $('removeScreenshot'),
+    imageError: $('imageError'),
+    operationSubmit: $('operationSubmit'),
+
+    goalModal: $('goalModal'),
+    goalForm: $('goalForm'),
+    goalTargetInput: $('goalTargetInput'),
+    goalRewardInput: $('goalRewardInput'),
+    rewardPresets: $('rewardPresets'),
+    goalError: $('goalError'),
+    goalSubmit: $('goalSubmit'),
+
+    deleteModal: $('deleteModal'),
+    deleteSummaryAmount: $('deleteSummaryAmount'),
+    deleteSummaryReason: $('deleteSummaryReason'),
+    deleteSummaryTime: $('deleteSummaryTime'),
+    deleteSummaryImage: $('deleteSummaryImage'),
+    rollbackYes: $('rollbackYes'),
+    rollbackNo: $('rollbackNo'),
+    rollbackYesDesc: $('rollbackYesDesc'),
+    rollbackNoDesc: $('rollbackNoDesc'),
+    rollbackWarning: $('rollbackWarning'),
+    confirmDelete: $('confirmDelete'),
+
+    clearModal: $('clearModal'),
+    clearStepOne: $('clearStepOne'),
+    clearStepTwo: $('clearStepTwo'),
+    clearRecordCount: $('clearRecordCount'),
+    clearContinue: $('clearContinue'),
+    clearBack: $('clearBack'),
+    clearFinal: $('clearFinal'),
+
+    imageModal: $('imageModal'),
+    lightboxImage: $('lightboxImage'),
+
+    celebrationLayer: $('celebrationLayer'),
+    celebrationStars: $('celebrationStars'),
+    celebrationReward: $('celebrationReward'),
+    closeCelebration: $('closeCelebration'),
+    confettiCanvas: $('confettiCanvas'),
+
+    toastRegion: $('toastRegion')
+  };
+
+  const layerStack = [];
+  let state = freshState();
+  let displayedStars = 0;
+  let countAnimationFrame = 0;
+  let starBurstTimer = 0;
+  let operationMode = 'add';
+  let reasonTouched = false;
+  let pendingScreenshot = null;
+  let screenshotProcessing = false;
+  let screenshotToken = 0;
+  let currentDeleteId = null;
+  let storageAvailable = true;
+  let confetti = null;
+
+  const amountPresetsByMode = {
+    add: [1, 2, 3, 5, 10],
+    remove: [1, 2, 3, 5]
+  };
+
+  const reasonPresetsByMode = {
+    add: ['主动完成作业', '帮忙做家务', '认真阅读', '按时睡觉', '勇敢尝试新事物'],
+    remove: ['没有按时完成作业', '乱发脾气', '撒谎扣星', '没有整理好书包']
+  };
+
+  function freshState() {
+    return {
+      version: 1,
+      stars: 0,
+      goal: null,
+      history: [],
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function createId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'star-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+  }
+
+  function pad2(number) {
+    return String(number).padStart(2, '0');
+  }
+
+  function getLocalDateKey(date = new Date()) {
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+  }
+
+  function normaliseState(raw) {
+    if (!raw || typeof raw !== 'object') {
+      return freshState();
+    }
+
+    const rawStars = Number(raw.stars);
+    const stars = Number.isFinite(rawStars) && rawStars > 0 ? Math.floor(rawStars) : 0;
+
+    let goal = null;
+    if (raw.goal && typeof raw.goal === 'object') {
+      const target = Number(raw.goal.target);
+      const reward = typeof raw.goal.reward === 'string' ? raw.goal.reward.trim().slice(0, 30) : '';
+      if (Number.isInteger(target) && target > 0 && target <= MAX_GOAL && reward) {
+        goal = {
+          target,
+          reward,
+          celebrated: Boolean(raw.goal.celebrated)
+        };
+      }
+    }
+
+    const history = [];
+    if (Array.isArray(raw.history)) {
+      raw.history.forEach((item) => {
+        if (!item || (item.type !== 'add' && item.type !== 'remove')) return;
+        const amount = Number(item.amount);
+        const reason = typeof item.reason === 'string' ? item.reason.trim().slice(0, 80) : '';
+        const time = typeof item.createdAt === 'string' ? Date.parse(item.createdAt) : NaN;
+        if (!Number.isInteger(amount) || amount <= 0 || !reason || !Number.isFinite(time)) return;
+        const screenshot = typeof item.screenshot === 'string' && item.screenshot.startsWith('data:image/')
+          ? item.screenshot
+          : null;
+        history.push({
+          id: typeof item.id === 'string' && item.id ? item.id : createId(),
+          type: item.type,
+          amount,
+          reason,
+          screenshot,
+          createdAt: new Date(time).toISOString()
+        });
+      });
+    }
+
+    history.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+
+    return {
+      version: 1,
+      stars,
+      goal,
+      history,
+      updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date().toISOString()
+    };
+  }
+
+  function checkStorageAvailability() {
+    try {
+      const testKey = '__little_star_storage_test__';
+      window.localStorage.setItem(testKey, '1');
+      window.localStorage.removeItem(testKey);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function loadState() {
+    if (!storageAvailable) {
+      return freshState();
+    }
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return freshState();
+      return normaliseState(JSON.parse(raw));
+    } catch (error) {
+      console.warn('读取星星数据失败：', error);
+      showToast('历史数据读取失败，已开启一个新的星星罐。', 'error');
+      return freshState();
+    }
+  }
+
+  function persistState(nextState) {
+    if (!storageAvailable) {
+      state = nextState;
+      return true;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      state = nextState;
+      return true;
+    } catch (error) {
+      console.warn('保存星星数据失败：', error);
+      showToast('保存失败：浏览器存储空间不足，请删掉一些带截图的旧记录或先导出备份。', 'error');
+      return false;
+    }
+  }
+
+  function withUpdatedAt(nextState) {
+    return {
+      ...nextState,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function formatDateTime(isoString) {
+    const date = new Date(isoString);
+    if (Number.isNaN(date.getTime())) return '刚刚';
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const targetDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const dayDiff = Math.round((today - targetDay) / 86400000);
+
+    let dayText;
+    if (dayDiff === 0) {
+      dayText = '今天';
+    } else if (dayDiff === 1) {
+      dayText = '昨天';
+    } else if (date.getFullYear() === now.getFullYear()) {
+      dayText = (date.getMonth() + 1) + '月' + date.getDate() + '日';
+    } else {
+      dayText = date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
+    }
+
+    return dayText + ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+  }
+
+  function formatFullDateTime(isoString) {
+    const date = new Date(isoString);
+    if (Number.isNaN(date.getTime())) return '刚刚';
+    return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日 ' +
+      pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+  }
+
+  function updateTodayChip() {
+    const now = new Date();
+    const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    ui.todayChip.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + weekdays[now.getDay()];
+  }
+
+  function getStarMessage() {
+    if (state.goal) {
+      const remain = state.goal.target - state.stars;
+      if (remain <= 0) {
+        return '目标达成啦！去兑换「' + state.goal.reward + '」吧。';
+      }
+      if (state.stars === 0) {
+        return '「' + state.goal.reward + '」在等你，先来点亮第一颗星星吧。';
+      }
+      return '离「' + state.goal.reward + '」还差 ' + remain + ' 颗星星，继续加油！';
+    }
+
+    if (state.stars === 0) return '星星罐空空的，先来点亮第一颗星星吧。';
+    if (state.stars < 5) return '已经点亮了 ' + state.stars + ' 颗星星，小小的进步也值得庆祝！';
+    if (state.stars < 20) return '星星罐越来越亮了，每一次努力都被看见啦。';
+    return '你已经有 ' + state.stars + ' 颗星星啦，闪亮得不得了！';
+  }
+
+  function renderStars(direction = null) {
+    const target = state.stars;
+    ui.subStarBtn.disabled = target <= 0;
+    ui.subStarBtn.title = target <= 0 ? '星星罐里还没有星星可以减哦' : '减掉星星并记录原因';
+    ui.starMessage.textContent = getStarMessage();
+    ui.starAnnouncement.textContent = '当前共有 ' + target + ' 颗星星';
+
+    if (!direction || displayedStars === target) {
+      cancelAnimationFrame(countAnimationFrame);
+      displayedStars = target;
+      ui.starCount.textContent = String(target);
+      return;
+    }
+
+    const from = displayedStars;
+    const to = target;
+    const duration = 680;
+    const startTime = performance.now();
+    cancelAnimationFrame(countAnimationFrame);
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(from + (to - from) * eased);
+      displayedStars = current;
+      ui.starCount.textContent = String(current);
+      if (progress < 1) {
+        countAnimationFrame = requestAnimationFrame(step);
+      } else {
+        displayedStars = to;
+        ui.starCount.textContent = String(to);
+      }
+    }
+
+    countAnimationFrame = requestAnimationFrame(step);
+    animateStarStage(direction);
+  }
+
+  function animateStarStage(direction) {
+    const stage = ui.starStage;
+    stage.classList.remove('burst-add', 'burst-sub');
+    void stage.offsetWidth;
+    stage.classList.add(direction === 'add' ? 'burst-add' : 'burst-sub');
+
+    const particleCount = direction === 'add' ? 9 : 7;
+    for (let i = 0; i < particleCount; i += 1) {
+      const particle = document.createElement('span');
+      particle.className = 'star-particle' + (direction === 'remove' ? ' cool' : '');
+      particle.textContent = direction === 'add' ? '✦' : '·';
+      const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.45;
+      const distance = 58 + Math.random() * 54;
+      particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+      particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+      particle.style.setProperty('--rot', Math.round(Math.random() * 220 - 110) + 'deg');
+      particle.style.animationDelay = Math.random() * 80 + 'ms';
+      stage.appendChild(particle);
+      window.setTimeout(() => particle.remove(), 1050);
+    }
+
+    window.clearTimeout(starBurstTimer);
+    starBurstTimer = window.setTimeout(() => {
+      stage.classList.remove('burst-add', 'burst-sub');
+    }, 900);
+  }
+
+  function renderGoal() {
+    const goal = state.goal;
+    const achieved = Boolean(goal && state.stars >= goal.target);
+
+    ui.goalEmpty.hidden = Boolean(goal);
+    ui.goalContent.hidden = !goal;
+    ui.editGoalBtn.hidden = !goal;
+    ui.goalPanel.classList.toggle('is-achieved', achieved);
+
+    if (!goal) {
+      ui.goalPanel.setAttribute('aria-label', '心愿目标：还没有设置');
+      return;
+    }
+
+    const percent = Math.max(0, Math.min(100, (state.stars / goal.target) * 100));
+    const remain = Math.max(0, goal.target - state.stars);
+
+    ui.goalReward.textContent = goal.reward;
+    ui.goalReward.title = goal.reward;
+    ui.goalCurrent.textContent = String(state.stars);
+    ui.goalTarget.textContent = String(goal.target);
+    ui.goalRemain.textContent = achieved ? '已达成 🎉' : '还差 ' + remain + ' 颗';
+    ui.progressFill.style.width = percent + '%';
+    ui.progressTrack.setAttribute('aria-valuenow', String(Math.round(percent)));
+    ui.progressTrack.setAttribute('aria-valuemax', '100');
+    ui.progressTrack.setAttribute('aria-valuetext', '已收集 ' + state.stars + ' 颗，目标 ' + goal.target + ' 颗');
+    ui.goalBadge.hidden = !achieved;
+    ui.goalPanel.setAttribute('aria-label', '心愿目标：' + goal.reward + '，需要 ' + goal.target + ' 颗星星');
+
+    if (achieved) {
+      ui.goalFootnote.textContent = '心愿已经达成，记得和家人一起兑换这份奖励哦！';
+    } else if (remain <= Math.max(1, Math.ceil(goal.target * 0.2))) {
+      ui.goalFootnote.textContent = '心愿已经很近啦，再坚持一下就能兑换！';
+    } else if (state.stars === 0) {
+      ui.goalFootnote.textContent = '从第一颗星星开始，慢慢靠近心愿。';
+    } else {
+      ui.goalFootnote.textContent = '每一点进步，都在靠近心愿。';
+    }
+  }
+
+  function createSvgIcon(pathMarkup, viewBox = '0 0 24 24') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', viewBox);
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = pathMarkup;
+    return svg;
+  }
+
+  function renderHistory() {
+    const total = state.history.length;
+    ui.recordCount.textContent = total + ' 条';
+    ui.emptyHistory.hidden = total > 0;
+    ui.historyList.hidden = total === 0;
+    ui.historyList.replaceChildren();
+
+    if (total === 0) return;
+
+    const fragment = document.createDocumentFragment();
+
+    state.history.forEach((record, index) => {
+      const item = document.createElement('li');
+      item.className = 'timeline-item';
+      item.style.setProperty('--delay', Math.min(index, 7) * 38 + 'ms');
+
+      const dot = document.createElement('span');
+      dot.className = 'timeline-dot ' + (record.type === 'add' ? 'plus' : 'minus');
+      dot.setAttribute('aria-hidden', 'true');
+      dot.textContent = record.type === 'add' ? '+' : '−';
+
+      const card = document.createElement('article');
+      card.className = 'record-card';
+
+      const content = document.createElement('div');
+      content.className = 'record-content';
+
+      const meta = document.createElement('div');
+      meta.className = 'record-meta';
+
+      const amount = document.createElement('span');
+      amount.className = 'record-amount ' + (record.type === 'add' ? 'plus' : 'minus');
+      amount.textContent = (record.type === 'add' ? '+' : '−') + record.amount + ' 颗';
+
+      const time = document.createElement('time');
+      time.dateTime = record.createdAt;
+      time.className = 'record-time';
+      time.textContent = formatDateTime(record.createdAt);
+
+      const reason = document.createElement('p');
+      reason.className = 'record-reason';
+      reason.textContent = record.reason;
+
+      meta.append(amount, time);
+      content.append(meta, reason);
+
+      const side = document.createElement('div');
+      side.className = 'record-side';
+
+      if (record.screenshot) {
+        const thumbButton = document.createElement('button');
+        thumbButton.type = 'button';
+        thumbButton.className = 'thumb-button';
+        thumbButton.dataset.action = 'view-image';
+        thumbButton.dataset.id = record.id;
+        thumbButton.setAttribute('aria-label', '查看凭证截图大图');
+        const image = document.createElement('img');
+        image.src = record.screenshot;
+        image.alt = '凭证截图缩略图';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        thumbButton.appendChild(image);
+        side.appendChild(thumbButton);
+      }
+
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'record-delete';
+      deleteButton.dataset.action = 'delete';
+      deleteButton.dataset.id = record.id;
+      deleteButton.setAttribute('aria-label', '删除这条星星记录');
+      deleteButton.title = '删除记录';
+      deleteButton.appendChild(createSvgIcon(
+        '<path d="M4 7h16M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7m-8.5 0 .65 12.1A1.8 1.8 0 0 0 9 20.8h6a1.8 1.8 0 0 0 1.8-1.7L17.5 7M10 11v5.5M14 11v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+      ));
+      side.appendChild(deleteButton);
+
+      card.append(content, side);
+      item.append(dot, card);
+      fragment.appendChild(item);
+    });
+
+    ui.historyList.appendChild(fragment);
+  }
+
+  function renderAll(direction = null) {
+    renderStars(direction);
+    renderGoal();
+    renderHistory();
+  }
+
+  function showToast(message, type = 'success', duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+    const icon = document.createElement('span');
+    icon.className = 'toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = type === 'error' ? '!' : (type === 'info' ? 'i' : '✓');
+
+    const text = document.createElement('span');
+    text.textContent = message;
+
+    toast.append(icon, text);
+    ui.toastRegion.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+
+    window.setTimeout(() => {
+      toast.classList.remove('show');
+      window.setTimeout(() => toast.remove(), 250);
+    }, duration);
+  }
+
+  function openLayer(layer, focusTarget) {
+    if (!layer) return;
+    if (!layer.classList.contains('is-open')) {
+      layer._returnFocus = document.activeElement;
+      layerStack.push(layer);
+      layer.classList.add('is-open');
+      layer.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    window.setTimeout(() => {
+      const focusable = focusTarget || layer.querySelector(
+        'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable && typeof focusable.focus === 'function') {
+        focusable.focus({ preventScroll: true });
+        if (focusable.tagName === 'INPUT' && focusable.type === 'text') {
+          focusable.select();
+        }
+      }
+    }, 80);
+  }
+
+  function closeLayer(layer) {
+    if (!layer || !layer.classList.contains('is-open')) return;
+    layer.classList.remove('is-open');
+    layer.setAttribute('aria-hidden', 'true');
+    const index = layerStack.indexOf(layer);
+    if (index >= 0) layerStack.splice(index, 1);
+    if (layerStack.length === 0) {
+      document.body.classList.remove('modal-open');
+    }
+    const returnFocus = layer._returnFocus;
+    if (returnFocus && document.contains(returnFocus) && !layerStack.length) {
+      window.setTimeout(() => returnFocus.focus({ preventScroll: true }), 40);
+    }
+  }
+
+  function closeTopLayer() {
+    if (!layerStack.length) return;
+    const top = layerStack[layerStack.length - 1];
+    if (top === ui.celebrationLayer) {
+      closeCelebration();
+      return;
+    }
+    if (top === ui.clearModal) {
+      closeClearModal();
+      return;
+    }
+    closeLayer(top);
+  }
+
+  function resetOperationForm() {
+    reasonTouched = false;
+    pendingScreenshot = null;
+    screenshotProcessing = false;
+    screenshotToken += 1;
+    ui.operationForm.reset();
+    ui.starAmount.value = '1';
+    ui.starReason.value = '';
+    ui.starReason.setAttribute('aria-invalid', 'false');
+    ui.reasonCounter.textContent = '0 / 80';
+    ui.reasonError.textContent = '';
+    ui.imageError.textContent = '';
+    ui.screenshotInput.value = '';
+    ui.screenshotThumb.removeAttribute('src');
+    ui.screenshotPreview.hidden = true;
+    ui.compressState.hidden = true;
+    ui.uploadZone.hidden = false;
+    ui.uploadZone.style.pointerEvents = '';
+    ui.uploadZone.style.opacity = '';
+  }
+
+  function renderAmountPresets() {
+    ui.amountPresets.replaceChildren();
+    let values = amountPresetsByMode[operationMode].slice();
+
+    if (operationMode === 'remove') {
+      values = values.filter((value) => value <= state.stars);
+      if (state.stars > 0 && !values.includes(state.stars)) {
+        values.push(state.stars);
+      }
+    }
+
+    values.forEach((value) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quick-chip';
+      button.dataset.amount = String(value);
+      button.textContent = (operationMode === 'remove' && value === state.stars && value > 10)
+        ? '全部 ' + value
+        : String(value);
+      ui.amountPresets.appendChild(button);
+    });
+  }
+
+  function renderReasonPresets() {
+    ui.reasonPresets.replaceChildren();
+    reasonPresetsByMode[operationMode].forEach((reason) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'quick-chip reason-chip';
+      button.dataset.reason = reason;
+      button.textContent = reason;
+      ui.reasonPresets.appendChild(button);
+    });
+  }
+
+  function openOperationModal(mode) {
+    if (mode === 'remove' && state.stars <= 0) {
+      showToast('星星罐还是空的，暂时没有星星可以减哦。', 'info');
+      return;
+    }
+
+    operationMode = mode;
+    resetOperationForm();
+    ui.operationModal.dataset.mode = mode;
+    ui.operationTitle.textContent = mode === 'add' ? '加星星' : '减星星';
+    ui.operationKicker.textContent = mode === 'add' ? '记录一次进步' : '记下需要改进的地方';
+    ui.operationSymbol.textContent = mode === 'add' ? '+' : '−';
+    ui.operationSubmit.classList.toggle('add', mode === 'add');
+    ui.amountLimit.textContent = mode === 'add'
+      ? '一次最多 ' + MAX_ADD_AMOUNT + ' 颗'
+      : '当前有 ' + state.stars + ' 颗可减';
+    renderAmountPresets();
+    renderReasonPresets();
+    syncOperationForm();
+    openLayer(ui.operationModal, ui.starAmount);
+  }
+
+  function getAmountInputValue() {
+    const raw = ui.starAmount.value.trim();
+    if (!/^\d+$/.test(raw)) return null;
+    const value = Number(raw);
+    return Number.isSafeInteger(value) ? value : null;
+  }
+
+  function syncOperationForm() {
+    const amount = getAmountInputValue();
+    const max = operationMode === 'add' ? MAX_ADD_AMOUNT : state.stars;
+    const amountValid = amount !== null && amount >= 1 && amount <= max;
+    const reason = ui.starReason.value.trim();
+    const reasonValid = reason.length > 0;
+
+    ui.reasonCounter.textContent = Array.from(ui.starReason.value).length + ' / 80';
+
+    if (reasonTouched) {
+      ui.starReason.setAttribute('aria-invalid', reasonValid ? 'false' : 'true');
+      ui.reasonError.textContent = reasonValid ? '' : '请写下这次' + (operationMode === 'add' ? '加' : '减') + '星星的原因。';
+    } else {
+      ui.starReason.setAttribute('aria-invalid', 'false');
+      ui.reasonError.textContent = '';
+    }
+
+    if (amount === null || amount < 1) {
+      ui.amountHint.textContent = '请输入大于 0 的整数。';
+      ui.amountHint.classList.remove('is-error');
+    } else if (amount > max) {
+      ui.amountHint.textContent = operationMode === 'remove'
+        ? '最多只能减 ' + state.stars + ' 颗星星哦。'
+        : '一次最多可以加 ' + MAX_ADD_AMOUNT + ' 颗星星。';
+      ui.amountHint.classList.add('is-error');
+    } else if (operationMode === 'remove') {
+      ui.amountHint.textContent = '当前有 ' + state.stars + ' 颗星星，最多可减 ' + state.stars + ' 颗。';
+      ui.amountHint.classList.remove('is-error');
+    } else {
+      ui.amountHint.textContent = '一次可以加 1–' + MAX_ADD_AMOUNT + ' 颗星星。';
+      ui.amountHint.classList.remove('is-error');
+    }
+
+    document.querySelectorAll('#amountPresets .quick-chip').forEach((button) => {
+      button.classList.toggle('is-active', Number(button.dataset.amount) === amount);
+    });
+
+    const canSubmit = amountValid && reasonValid && !screenshotProcessing;
+    ui.operationSubmit.disabled = !canSubmit;
+
+    if (screenshotProcessing) {
+      ui.operationSubmit.textContent = '图片处理中…';
+    } else if (amountValid) {
+      ui.operationSubmit.textContent = '确认' + (operationMode === 'add' ? '加' : '减') + ' ' + amount + ' 颗星星';
+    } else {
+      ui.operationSubmit.textContent = '请填写完整信息';
+    }
+  }
+
+  function updateGoalFormState() {
+    const raw = ui.goalTargetInput.value.trim();
+    const target = /^\d+$/.test(raw) ? Number(raw) : null;
+    const reward = ui.goalRewardInput.value.trim();
+    const targetValid = target !== null && target >= 1 && target <= MAX_GOAL;
+    const rewardValid = reward.length > 0 && reward.length <= 30;
+
+    if (target !== null && target > MAX_GOAL) {
+      ui.goalError.textContent = '目标最多可以设置 ' + MAX_GOAL + ' 颗星星。';
+    } else if (!targetValid && raw.length > 0) {
+      ui.goalError.textContent = '请输入大于 0 的整数目标。';
+    } else {
+      ui.goalError.textContent = '';
+    }
+
+    ui.goalSubmit.disabled = !(targetValid && rewardValid);
+    ui.goalSubmit.textContent = targetValid && rewardValid ? '保存心愿' : '请填写完整信息';
+  }
+
+  function openGoalModal() {
+    const goal = state.goal;
+    ui.goalTargetInput.value = goal ? String(goal.target) : '100';
+    ui.goalRewardInput.value = goal ? goal.reward : '';
+    ui.goalError.textContent = '';
+    updateGoalFormState();
+    openLayer(ui.goalModal, ui.goalRewardInput.value ? ui.goalTargetInput : ui.goalRewardInput);
+  }
+
+  function openDeleteModal(recordId) {
+    const record = state.history.find((item) => item.id === recordId);
+    if (!record) return;
+
+    currentDeleteId = recordId;
+
+    const projected = record.type === 'add' ? state.stars - record.amount : state.stars + record.amount;
+    const canRollback = projected >= 0;
+
+    ui.deleteSummaryAmount.className = 'record-amount ' + (record.type === 'add' ? 'plus' : 'minus');
+    ui.deleteSummaryAmount.textContent = (record.type === 'add' ? '+' : '−') + record.amount + ' 颗';
+    ui.deleteSummaryReason.textContent = record.reason;
+    ui.deleteSummaryTime.dateTime = record.createdAt;
+    ui.deleteSummaryTime.textContent = formatFullDateTime(record.createdAt);
+    ui.deleteSummaryImage.hidden = !record.screenshot;
+    if (record.screenshot) {
+      ui.deleteSummaryImage.src = record.screenshot;
+    } else {
+      ui.deleteSummaryImage.removeAttribute('src');
+    }
+
+    ui.rollbackYes.disabled = !canRollback;
+    ui.rollbackYes.checked = canRollback;
+    ui.rollbackNo.checked = !canRollback;
+    ui.rollbackYesDesc.textContent = canRollback
+      ? '星星总数会变为 ' + projected + ' 颗'
+      : '回滚后星星会变成负数，暂不可选';
+    ui.rollbackNoDesc.textContent = '星星总数保持 ' + state.stars + ' 颗';
+    ui.rollbackWarning.hidden = canRollback;
+    if (!canRollback) {
+      ui.rollbackWarning.textContent = '这条记录对应的星星已经用掉了，回滚会让总数变成负数，所以只能选择只删除记录。';
+    }
+    updateDeleteButtonLabel();
+    openLayer(ui.deleteModal, ui.rollbackYes.disabled ? ui.rollbackNo : ui.rollbackYes);
+  }
+
+  function updateDeleteButtonLabel() {
+    const rollback = !ui.rollbackYes.disabled && ui.rollbackYes.checked;
+    ui.confirmDelete.textContent = rollback ? '删除并回滚' : '只删除记录';
+  }
+
+  function openClearModal() {
+    if (state.stars === 0 && !state.goal && state.history.length === 0) {
+      showToast('现在星星罐里还没有数据，不用清空哦。', 'info');
+      return;
+    }
+    ui.clearRecordCount.textContent = String(state.history.length);
+    setClearStep(1);
+    openLayer(ui.clearModal, ui.clearContinue);
+  }
+
+  function setClearStep(step) {
+    const firstStep = step === 1;
+    ui.clearStepOne.hidden = !firstStep;
+    ui.clearStepTwo.hidden = firstStep;
+    window.setTimeout(() => {
+      if (firstStep) {
+        ui.clearContinue.focus({ preventScroll: true });
+      } else {
+        ui.clearFinal.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+
+  function closeClearModal() {
+    closeLayer(ui.clearModal);
+    setClearStep(1);
+  }
+
+  function handleOperationSubmit(event) {
+    event.preventDefault();
+    const amount = getAmountInputValue();
+    const reason = ui.starReason.value.trim();
+
+    if (amount === null || amount < 1 || (operationMode === 'remove' && amount > state.stars)) {
+      showToast('数量不正确，请重新填写。', 'error');
+      syncOperationForm();
+      return;
+    }
+    if (!reason) {
+      reasonTouched = true;
+      syncOperationForm();
+      ui.starReason.focus();
+      return;
+    }
+    if (screenshotProcessing) {
+      showToast('图片还在压缩中，请稍等一下。', 'info');
+      return;
+    }
+
+    const newStars = operationMode === 'add' ? state.stars + amount : state.stars - amount;
+    const shouldCelebrate = Boolean(
+      state.goal &&
+      !state.goal.celebrated &&
+      newStars >= state.goal.target
+    );
+
+    const record = {
+      id: createId(),
+      type: operationMode,
+      amount,
+      reason,
+      screenshot: pendingScreenshot,
+      createdAt: new Date().toISOString()
+    };
+
+    const nextGoal = state.goal
+      ? {
+          ...state.goal,
+          celebrated: state.goal.celebrated || shouldCelebrate
+        }
+      : null;
+
+    const nextState = withUpdatedAt({
+      ...state,
+      stars: newStars,
+      goal: nextGoal,
+      history: [record, ...state.history]
+    });
+
+    if (!persistState(nextState)) {
+      return;
+    }
+
+    closeLayer(ui.operationModal);
+    renderAll(operationMode);
+    showToast(
+      operationMode === 'add' ? '加星星成功，做得真棒！' : '已记录并减掉 ' + amount + ' 颗星星。',
+      operationMode === 'add' ? 'success' : 'info'
+    );
+
+    if (shouldCelebrate && state.goal) {
+      const goalSnapshot = { ...state.goal };
+      window.setTimeout(() => openCelebration(goalSnapshot), 480);
+    }
+  }
+
+  function handleGoalSubmit(event) {
+    event.preventDefault();
+    const raw = ui.goalTargetInput.value.trim();
+    const target = /^\d+$/.test(raw) ? Number(raw) : null;
+    const reward = ui.goalRewardInput.value.trim();
+
+    if (target === null || target < 1 || target > MAX_GOAL) {
+      updateGoalFormState();
+      showToast('请填写正确的星星目标。', 'error');
+      return;
+    }
+    if (!reward) {
+      updateGoalFormState();
+      ui.goalRewardInput.focus();
+      showToast('还没有填写奖励内容哦。', 'error');
+      return;
+    }
+
+    const oldGoal = state.goal;
+    const achievedNow = state.stars >= target;
+    const alreadyCelebrated = Boolean(
+      oldGoal &&
+      oldGoal.celebrated &&
+      oldGoal.target === target &&
+      achievedNow
+    );
+    const shouldCelebrate = achievedNow && !alreadyCelebrated;
+
+    const nextGoal = {
+      target,
+      reward,
+      celebrated: achievedNow
+    };
+
+    const nextState = withUpdatedAt({
+      ...state,
+      goal: nextGoal
+    });
+
+    if (!persistState(nextState)) {
+      return;
+    }
+
+    closeLayer(ui.goalModal);
+    renderAll();
+    showToast(achievedNow ? '心愿目标更新啦，目标已经达成！' : '心愿目标保存好啦。', 'success');
+
+    if (shouldCelebrate) {
+      const goalSnapshot = { ...nextGoal };
+      window.setTimeout(() => openCelebration(goalSnapshot), 380);
+    }
+  }
+
+  function handleDeleteConfirm() {
+    if (!currentDeleteId) return;
+    const record = state.history.find((item) => item.id === currentDeleteId);
+    if (!record) {
+      closeLayer(ui.deleteModal);
+      return;
+    }
+
+    const rollback = !ui.rollbackYes.disabled && ui.rollbackYes.checked;
+    let newStars = state.stars;
+
+    if (rollback) {
+      newStars = record.type === 'add'
+        ? Math.max(0, state.stars - record.amount)
+        : state.stars + record.amount;
+    }
+
+    let nextGoal = state.goal ? { ...state.goal } : null;
+    if (nextGoal) {
+      if (newStars < nextGoal.target) {
+        nextGoal.celebrated = false;
+      } else if (!nextGoal.celebrated) {
+        nextGoal.celebrated = true;
+      }
+    }
+
+    const nextState = withUpdatedAt({
+      ...state,
+      stars: newStars,
+      goal: nextGoal,
+      history: state.history.filter((item) => item.id !== record.id)
+    });
+
+    if (!persistState(nextState)) {
+      return;
+    }
+
+    closeLayer(ui.deleteModal);
+    currentDeleteId = null;
+    renderAll(rollback ? (record.type === 'add' ? 'remove' : 'add') : null);
+    showToast(
+      rollback
+        ? '记录已删除，星星数也一起回滚啦。'
+        : '记录已删除，星星总数保持不变。',
+      'success'
+    );
+  }
+
+  function handleClearAll() {
+    try {
+      if (storageAvailable) {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch (error) {
+      console.warn('清空数据失败：', error);
+      showToast('清空失败，请刷新页面后再试一次。', 'error');
+      return;
+    }
+
+    state = freshState();
+    displayedStars = 0;
+    closeLayer(ui.clearModal);
+    setClearStep(1);
+    renderAll();
+    showToast('所有数据已经清空，可以重新开始啦。', 'success');
+  }
+
+  function exportData() {
+    const payload = {
+      app: '小星星激励记录',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: {
+        stars: state.stars,
+        goal: state.goal,
+        history: state.history,
+        updatedAt: state.updatedAt
+      }
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    const dateKey = getLocalDateKey();
+    anchor.href = url;
+    anchor.download = '小星星激励记录_' + dateKey + '.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('数据已经导出，记得好好保存哦～', 'success');
+  }
+
+  function openImageViewer(recordId) {
+    const record = state.history.find((item) => item.id === recordId);
+    if (!record || !record.screenshot) return;
+    ui.lightboxImage.src = record.screenshot;
+    ui.lightboxImage.alt = '凭证截图：' + record.reason;
+    openLayer(ui.imageModal, document.querySelector('#imageModal .image-close'));
+  }
+
+  function loadImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(image);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('图片无法读取'));
+      };
+      image.src = url;
+    });
+  }
+
+  async function compressImage(file) {
+    const image = await loadImage(file);
+    const naturalWidth = image.naturalWidth || image.width;
+    const naturalHeight = image.naturalHeight || image.height;
+    if (!naturalWidth || !naturalHeight) {
+      throw new Error('图片尺寸无效');
+    }
+
+    const maxDimension = 960;
+    let scale = Math.min(1, maxDimension / Math.max(naturalWidth, naturalHeight));
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', { alpha: false });
+
+    if (!context) {
+      throw new Error('浏览器无法处理图片');
+    }
+
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      const width = Math.max(1, Math.round(naturalWidth * scale));
+      const height = Math.max(1, Math.round(naturalHeight * scale));
+      canvas.width = width;
+      canvas.height = height;
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, width, height);
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(image, 0, 0, width, height);
+
+      let quality = 0.82;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      let approximateBytes = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+
+      while (approximateBytes > MAX_IMAGE_BYTES && quality > 0.42) {
+        quality = Math.max(0.42, quality - 0.1);
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+        approximateBytes = Math.ceil((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+      }
+
+      if (approximateBytes <= MAX_IMAGE_BYTES || attempt === 5) {
+        return {
+          dataUrl,
+          bytes: approximateBytes
+        };
+      }
+
+      scale *= 0.78;
+    }
+
+    throw new Error('图片压缩失败');
+  }
+
+  async function handleScreenshot(file) {
+    if (!file) return;
+    ui.imageError.textContent = '';
+
+    if (!file.type.startsWith('image/')) {
+      ui.imageError.textContent = '请选择图片文件作为凭证。';
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      ui.imageError.textContent = '图片太大了，请选择小于 20MB 的图片。';
+      return;
+    }
+
+    const token = ++screenshotToken;
+    screenshotProcessing = true;
+    pendingScreenshot = null;
+    ui.compressState.hidden = false;
+    ui.uploadZone.hidden = true;
+    ui.screenshotPreview.hidden = true;
+    syncOperationForm();
+
+    try {
+      const result = await compressImage(file);
+      if (token !== screenshotToken) return;
+
+      pendingScreenshot = result.dataUrl;
+      ui.screenshotThumb.src = result.dataUrl;
+      ui.screenshotPreview.hidden = false;
+      ui.screenshotMeta.textContent = '已压缩 · 约 ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB';
+      ui.uploadZone.hidden = true;
+    } catch (error) {
+      if (token !== screenshotToken) return;
+      console.warn('截图处理失败：', error);
+      ui.imageError.textContent = '这张图片处理失败了，请换一张试试。';
+      ui.uploadZone.hidden = false;
+      showToast('图片处理失败，请换一张试试。', 'error');
+    } finally {
+      if (token === screenshotToken) {
+        screenshotProcessing = false;
+        ui.compressState.hidden = true;
+        ui.screenshotInput.value = '';
+        syncOperationForm();
+      }
+    }
+  }
+
+  function clearScreenshot() {
+    screenshotToken += 1;
+    pendingScreenshot = null;
+    screenshotProcessing = false;
+    ui.compressState.hidden = true;
+    ui.screenshotPreview.hidden = true;
+    ui.uploadZone.hidden = false;
+    ui.screenshotThumb.removeAttribute('src');
+    ui.screenshotInput.value = '';
+    ui.imageError.textContent = '';
+    syncOperationForm();
+  }
+
+  function openCelebration(goal) {
+    if (!goal) return;
+    ui.celebrationStars.textContent = String(state.stars);
+    ui.celebrationReward.textContent = goal.reward;
+    openLayer(ui.celebrationLayer, ui.closeCelebration);
+    startConfetti();
+  }
+
+  function closeCelebration() {
+    stopConfetti();
+    closeLayer(ui.celebrationLayer);
+  }
+
+  function startConfetti() {
+    stopConfetti();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const canvas = ui.confettiCanvas;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    const colors = ['#FFC93C', '#FF8A7A', '#8FD9B6', '#B7A6E8', '#FFE18A', '#7FB6D9', '#F7A1C4'];
+    const shapes = ['rect', 'circle', 'star'];
+    const pieces = [];
+    const rand = (min, max) => min + Math.random() * (max - min);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let frameId = 0;
+    let lastTime = 0;
+    let running = true;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function addPiece(config) {
+      pieces.push({
+        x: config.x,
+        y: config.y,
+        vx: config.vx,
+        vy: config.vy,
+        gravity: config.gravity ?? 0.13,
+        drag: config.drag ?? 0.992,
+        size: config.size ?? rand(5, 11),
+        aspect: config.aspect ?? rand(0.55, 1.2),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+        rotation: rand(0, Math.PI * 2),
+        spin: rand(-0.18, 0.18),
+        life: 0,
+        ttl: config.ttl ?? rand(170, 280),
+        wobble: rand(0, Math.PI * 2)
+      });
+    }
+
+    function addBurst(x, y, count, angleStart, angleEnd, speedMin, speedMax) {
+      for (let i = 0; i < count; i += 1) {
+        const angle = rand(angleStart, angleEnd);
+        const speed = rand(speedMin, speedMax);
+        addPiece({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.14,
+          drag: 0.989,
+          ttl: rand(190, 290)
+        });
+      }
+    }
+
+    resizeCanvas();
+    const resizeHandler = () => resizeCanvas();
+    window.addEventListener('resize', resizeHandler);
+
+    for (let i = 0; i < 60; i += 1) {
+      addPiece({
+        x: rand(0, width),
+        y: rand(-height * 0.32, -12),
+        vx: rand(-0.8, 0.8),
+        vy: rand(1.2, 3.4),
+        gravity: 0.035,
+        drag: 0.998,
+        size: rand(4, 9),
+        ttl: rand(240, 330)
+      });
+    }
+    addBurst(width * 0.5, height * 0.44, 100, -Math.PI * 0.82, -Math.PI * 0.18, 6.5, 13.5);
+    addBurst(width * 0.12, height * 0.64, 50, -Math.PI * 0.56, -Math.PI * 0.06, 5, 11);
+    addBurst(width * 0.88, height * 0.64, 50, -Math.PI * 0.94, -Math.PI * 0.44, 5, 11);
+
+    function drawStar(piece) {
+      const outer = piece.size * 0.72;
+      const inner = outer * 0.45;
+      context.beginPath();
+      for (let i = 0; i < 10; i += 1) {
+        const radius = i % 2 === 0 ? outer : inner;
+        const angle = -Math.PI / 2 + (Math.PI / 5) * i;
+        const px = Math.cos(angle) * radius;
+        const py = Math.sin(angle) * radius;
+        if (i === 0) context.moveTo(px, py);
+        else context.lineTo(px, py);
+      }
+      context.closePath();
+      context.fill();
+    }
+
+    function drawPiece(piece) {
+      const fade = Math.min(1, Math.max(0, (piece.ttl - piece.life) / 35));
+      context.save();
+      context.translate(piece.x, piece.y);
+      context.rotate(piece.rotation);
+      context.globalAlpha = fade;
+      context.fillStyle = piece.color;
+
+      if (piece.shape === 'circle') {
+        context.beginPath();
+        context.arc(0, 0, piece.size * 0.43, 0, Math.PI * 2);
+        context.fill();
+      } else if (piece.shape === 'star') {
+        drawStar(piece);
+      } else {
+        context.fillRect(-piece.size * 0.5, -piece.size * 0.5 * piece.aspect, piece.size, piece.size * piece.aspect);
+      }
+
+      context.restore();
+    }
+
+    function frame(time) {
+      if (!running) return;
+      const delta = lastTime ? Math.min(2.2, (time - lastTime) / 16.667) : 1;
+      lastTime = time;
+      context.clearRect(0, 0, width, height);
+
+      for (let i = pieces.length - 1; i >= 0; i -= 1) {
+        const piece = pieces[i];
+        piece.vx *= Math.pow(piece.drag, delta);
+        piece.vy = piece.vy * Math.pow(piece.drag, delta) + piece.gravity * delta;
+        piece.x += piece.vx * delta;
+        piece.y += piece.vy * delta;
+        piece.rotation += piece.spin * delta;
+        piece.wobble += 0.06 * delta;
+        piece.x += Math.sin(piece.wobble) * 0.35 * delta;
+        piece.life += delta;
+
+        if (piece.life >= piece.ttl || piece.y > height + 45 || piece.x < -60 || piece.x > width + 60) {
+          pieces.splice(i, 1);
+          continue;
+        }
+        drawPiece(piece);
+      }
+
+      if (pieces.length > 0) {
+        frameId = requestAnimationFrame(frame);
+      } else {
+        stopConfetti();
+      }
+    }
+
+    confetti = {
+      running: true,
+      stop() {
+        running = false;
+        cancelAnimationFrame(frameId);
+        window.removeEventListener('resize', resizeHandler);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    };
+
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function stopConfetti() {
+    if (confetti && typeof confetti.stop === 'function') {
+      confetti.stop();
+    }
+    confetti = null;
+    const context = ui.confettiCanvas.getContext('2d');
+    if (context) {
+      context.clearRect(0, 0, ui.confettiCanvas.width, ui.confettiCanvas.height);
+    }
+  }
+
+  function handleLayerClose(identifier) {
+    if (identifier === 'clearModal') {
+      closeClearModal();
+      return;
+    }
+    const layer = document.getElementById(identifier);
+    if (layer === ui.celebrationLayer) {
+      closeCelebration();
+      return;
+    }
+    closeLayer(layer);
+  }
+
+  function trapFocus(event) {
+    if (event.key !== 'Tab' || !layerStack.length) return;
+    const layer = layerStack[layerStack.length - 1];
+    const focusable = Array.from(layer.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    )).filter((element) => element.offsetParent !== null || element === document.activeElement);
+
+    if (focusable.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || !layer.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !layer.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function bindEvents() {
+    ui.addStarBtn.addEventListener('click', () => openOperationModal('add'));
+    ui.emptyAddBtn.addEventListener('click', () => openOperationModal('add'));
+    ui.subStarBtn.addEventListener('click', () => openOperationModal('remove'));
+
+    ui.createGoalBtn.addEventListener('click', openGoalModal);
+    ui.editGoalBtn.addEventListener('click', openGoalModal);
+
+    ui.starAmount.addEventListener('input', () => {
+      ui.starAmount.value = ui.starAmount.value.replace(/\D/g, '').slice(0, 4);
+      syncOperationForm();
+    });
+
+    ui.decreaseAmount.addEventListener('click', () => {
+      const current = getAmountInputValue() || 1;
+      const max = operationMode === 'add' ? MAX_ADD_AMOUNT : state.stars;
+      const next = Math.max(1, Math.min(max, current - 1));
+      ui.starAmount.value = String(next);
+      syncOperationForm();
+    });
+
+    ui.increaseAmount.addEventListener('click', () => {
+      const current = getAmountInputValue() || 0;
+      const max = operationMode === 'add' ? MAX_ADD_AMOUNT : state.stars;
+      const next = Math.max(1, Math.min(max, current + 1));
+      ui.starAmount.value = String(next);
+      syncOperationForm();
+    });
+
+    ui.amountPresets.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-amount]');
+      if (!button) return;
+      ui.starAmount.value = button.dataset.amount;
+      syncOperationForm();
+    });
+
+    ui.starReason.addEventListener('input', () => {
+      if (ui.starReason.value.length > 0) {
+        reasonTouched = true;
+      }
+      syncOperationForm();
+    });
+    ui.starReason.addEventListener('blur', () => {
+      reasonTouched = true;
+      syncOperationForm();
+    });
+
+    ui.reasonPresets.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-reason]');
+      if (!button) return;
+      ui.starReason.value = button.dataset.reason;
+      reasonTouched = true;
+      syncOperationForm();
+      ui.starReason.focus();
+    });
+
+    ui.screenshotInput.addEventListener('change', (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (file) handleScreenshot(file);
+    });
+    ui.removeScreenshot.addEventListener('click', clearScreenshot);
+    ui.operationForm.addEventListener('submit', handleOperationSubmit);
+
+    ui.goalTargetInput.addEventListener('input', () => {
+      ui.goalTargetInput.value = ui.goalTargetInput.value.replace(/\D/g, '').slice(0, 5);
+      updateGoalFormState();
+    });
+    ui.goalRewardInput.addEventListener('input', () => {
+      updateGoalFormState();
+    });
+    ui.rewardPresets.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-reward]');
+      if (!button) return;
+      ui.goalRewardInput.value = button.dataset.reward;
+      updateGoalFormState();
+      ui.goalRewardInput.focus();
+    });
+    ui.goalForm.addEventListener('submit', handleGoalSubmit);
+
+    ui.historyList.addEventListener('click', (event) => {
+      const target = event.target.closest('[data-action]');
+      if (!target) return;
+      const id = target.dataset.id;
+      if (target.dataset.action === 'delete') {
+        openDeleteModal(id);
+      } else if (target.dataset.action === 'view-image') {
+        openImageViewer(id);
+      }
+    });
+
+    ui.rollbackYes.addEventListener('change', updateDeleteButtonLabel);
+    ui.rollbackNo.addEventListener('change', updateDeleteButtonLabel);
+    ui.confirmDelete.addEventListener('click', handleDeleteConfirm);
+
+    ui.exportBtn.addEventListener('click', exportData);
+    ui.clearBtn.addEventListener('click', openClearModal);
+    ui.clearContinue.addEventListener('click', () => setClearStep(2));
+    ui.clearBack.addEventListener('click', () => setClearStep(1));
+    ui.clearFinal.addEventListener('click', handleClearAll);
+
+    document.querySelectorAll('[data-close]').forEach((element) => {
+      element.addEventListener('click', () => handleLayerClose(element.dataset.close));
+    });
+
+    ui.closeCelebration.addEventListener('click', closeCelebration);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && layerStack.length) {
+        event.preventDefault();
+        closeTopLayer();
+        return;
+      }
+      trapFocus(event);
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== STORAGE_KEY) return;
+      if (!event.newValue) {
+        state = freshState();
+      } else {
+        try {
+          state = normaliseState(JSON.parse(event.newValue));
+        } catch (error) {
+          return;
+        }
+      }
+      displayedStars = state.stars;
+      renderAll();
+      showToast('星星罐已同步另一个页面的修改。', 'info');
+    });
+  }
+
+  function init() {
+    storageAvailable = checkStorageAvailability();
+    state = loadState();
+    displayedStars = state.stars;
+    updateTodayChip();
+    bindEvents();
+    renderAll();
+
+    if (!storageAvailable) {
+      window.setTimeout(() => {
+        showToast('当前浏览器无法使用本地存储，刷新后数据可能会丢失。', 'error', 5000);
+      }, 700);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
